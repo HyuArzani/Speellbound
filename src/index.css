@@ -1,0 +1,273 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #0e1118;
+    color: #f6f2e8;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Realistic Forged Iron, Aged Leather & Antique Bronze RPG UI Surfaces */
+.rpg-hud-plate {
+  background-color: #141822;
+  background-image:
+    linear-gradient(180deg, rgba(22, 27, 38, 0.86) 0%, rgba(12, 15, 22, 0.94) 100%),
+    url('/src/assets/images/ui_hud_metal_texture_1797519881704.jpg');
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(194, 149, 82, 0.44);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 226, 166, 0.16),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.65),
+    0 12px 28px rgba(0, 0, 0, 0.58);
+}
+
+.rpg-hud-plate-boss {
+  background-color: #18141c;
+  background-image:
+    linear-gradient(180deg, rgba(34, 22, 28, 0.86) 0%, rgba(14, 12, 18, 0.95) 100%),
+    url('/src/assets/images/ui_hud_metal_texture_1797519881704.jpg');
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(224, 164, 72, 0.62);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 220, 140, 0.24),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.7),
+    0 14px 32px rgba(0, 0, 0, 0.68);
+}
+
+.rpg-hud-bar {
+  background-color: #11151e;
+  background-image:
+    linear-gradient(180deg, rgba(20, 24, 34, 0.9) 0%, rgba(10, 13, 19, 0.96) 100%),
+    url('/src/assets/images/ui_hud_metal_texture_1797519881704.jpg');
+  background-size: cover;
+  background-position: center;
+  border-color: rgba(186, 142, 76, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 160, 0.14),
+    0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+.rpg-inset-well {
+  background: linear-gradient(180deg, #0b0e15 0%, #121722 100%);
+  border: 1px solid rgba(154, 122, 74, 0.28);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.75),
+    0 1px 0 rgba(255, 224, 160, 0.08);
+}
+
+.rpg-gauge-trough {
+  background: linear-gradient(180deg, #080a0f 0%, #111622 100%);
+  border: 1px solid rgba(178, 138, 78, 0.38);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.9),
+    0 1px 0 rgba(255, 224, 165, 0.1);
+}
+
+.rpg-stone-tile {
+  background: linear-gradient(180deg, #fbf4e4 0%, #efe1c2 55%, #dec89d 100%);
+  border: 2px solid #9e7844;
+  color: #1c150c;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -2px 3px rgba(122, 86, 38, 0.25),
+    0 5px 0 #4d381b,
+    0 8px 14px rgba(0, 0, 0, 0.55);
+}
+
+.rpg-stone-tile:hover {
+  background: linear-gradient(180deg, #fffaf0 0%, #f5e9cd 60%, #e6d2a7 100%);
+  border-color: #c29552;
+}
+
+.rpg-stone-tile:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 3px 0 #4d381b,
+    0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+.rpg-btn-gold {
+  background: linear-gradient(180deg, #fcd34d 0%, #f59e0b 52%, #d97706 100%);
+  border: 1px solid #fde68a;
+  color: #1a1204;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 235, 0.6),
+    0 4px 12px rgba(0, 0, 0, 0.42);
+}
+
+.rpg-btn-gold:hover:not(:disabled) {
+  background: linear-gradient(180deg, #fde68a 0%, #fbbf24 55%, #d97706 100%);
+}
+
+.rpg-btn-iron {
+  background: linear-gradient(180deg, #252d40 0%, #171c28 100%);
+  border: 1px solid rgba(180, 140, 78, 0.36);
+  color: #f3ead8;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 235, 190, 0.1),
+    0 3px 8px rgba(0, 0, 0, 0.45);
+}
+
+.rpg-btn-iron:hover:not(:disabled) {
+  background: linear-gradient(180deg, #313b54 0%, #1e2536 100%);
+  border-color: rgba(218, 175, 102, 0.55);
+}
+
+@keyframes floatIdle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes heroAttackLunge {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  35% {
+    transform: translateY(-22px) scale(1.08);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes monsterAttackLunge {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  30% {
+    transform: translateY(20px) scale(1.09);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes hitShake {
+  0%, 100% {
+    transform: translateX(0);
+    filter: brightness(1);
+  }
+  20% {
+    transform: translateX(-8px);
+    filter: brightness(1.75) saturate(1.4);
+  }
+  45% {
+    transform: translateX(8px);
+    filter: brightness(1.5);
+  }
+  70% {
+    transform: translateX(-5px);
+  }
+}
+
+@keyframes floatDamage {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 8px) scale(0.8);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -12px) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -44px) scale(0.95);
+  }
+}
+
+@keyframes letterPopOut {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.18) translateY(-10px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.4) translateY(-28px);
+  }
+}
+
+@keyframes slashBurst {
+  0% {
+    opacity: 0;
+    transform: scale(0.45) rotate(-18deg);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.15) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.42) rotate(10deg);
+  }
+}
+
+.animate-idle {
+  animation: floatIdle 3.2s ease-in-out infinite;
+}
+
+.animate-hero-attack {
+  animation: heroAttackLunge 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-monster-attack {
+  animation: monsterAttackLunge 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-hit-shake {
+  animation: hitShake 360ms ease-out;
+}
+
+.animate-float-damage {
+  animation: floatDamage 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-letter-pop {
+  animation: letterPopOut 360ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slash-burst {
+  animation: slashBurst 420ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-idle,
+  .animate-hero-attack,
+  .animate-monster-attack,
+  .animate-hit-shake,
+  .animate-float-damage,
+  .animate-letter-pop,
+  .animate-slash-burst {
+    animation: none !important;
+  }
+}
