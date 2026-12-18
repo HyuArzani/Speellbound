@@ -7,6 +7,7 @@ import {
   MonsterTemplate,
 } from './types';
 import {
+  CONTINENT_MAP_VISUAL_SPECS,
   EXTRA_CONTINENTS,
   EXTRA_CONTINENT_MAP_IMAGES,
   EXTRA_CONTINENT_TRAIL_COORDS,
@@ -18,26 +19,9 @@ import {
 export const TITLE_BACKDROP_IMAGE = '/src/assets/images/title_bg_1797423851369.jpg';
 export const WORLD_CONTINENT_MAP_IMAGE = '/src/assets/images/world_continent_map_1797516245148.jpg';
 export const CONTINENT_MAP_IMAGES: Record<string, string> = {
-  verdant_wilds: '/src/assets/images/world_continent_map_1797516245148.jpg',
-  amber_lowlands: '/src/assets/images/continent_amber_marsh_1797517706837.jpg',
-  sunstone_wastes: '/src/assets/images/continent_sunstone_desert_1797517706229.jpg',
-  coral_archipelago: '/src/assets/images/continent_coral_isles_1797517706164.jpg',
-  frostfang_reaches: '/src/assets/images/continent_frostfang_fjords_1797517707707.jpg',
-  obsidian_dominion: '/src/assets/images/continent_obsidian_crags_1797517707505.jpg',
-  stormcrown_skies: '/src/assets/images/continent_sky_islands_1797517708923.jpg',
-  infernal_caldera: '/src/assets/images/map_caldera_ring_1797521044492.jpg',
-  celestial_expanse: '/src/assets/images/map_celestial_constellation_1797521044798.jpg',
-  twilight_fens: '/src/assets/images/map_bioluminescent_grotto_1797521046309.jpg',
-  clockwork_brasslands: '/src/assets/images/map_clockwork_brasslands_1797521046568.jpg',
-  jade_peaks: '/src/assets/images/map_sakura_archipelago_1797521043981.jpg',
-  abyssal_trench: '/src/assets/images/continent_coral_isles_1797517706164.jpg',
-  prism_caverns: '/src/assets/images/map_amethyst_prism_1797521045022.jpg',
-  ashen_steppes: '/src/assets/images/continent_obsidian_crags_1797517707505.jpg',
-  emerald_sky_isles: '/src/assets/images/map_sakura_archipelago_1797521043981.jpg',
-  aurora_glacier: '/src/assets/images/map_amethyst_prism_1797521045022.jpg',
-  golden_pharaoh_reach: '/src/assets/images/continent_sunstone_desert_1797517706229.jpg',
-  voidstar_horizon: '/src/assets/images/map_celestial_constellation_1797521044798.jpg',
-  eternal_lexicon_zenith: '/src/assets/images/continent_sky_islands_1797517708923.jpg',
+  ...Object.fromEntries(
+    Object.entries(CONTINENT_MAP_VISUAL_SPECS).map(([id, spec]) => [id, spec.src])
+  ),
   ...EXTRA_CONTINENT_MAP_IMAGES,
 };
 export const TAVERN_HALL_IMAGE = '/src/assets/images/tavern_hall_realistic_1797516247403.jpg';
@@ -1718,6 +1702,16 @@ export const EQUIPMENT_CATALOG: EquipmentItem[] = [
     description: 'Supreme armor of all 20 continents & 240 realms of Spellbound Dungeon.',
     iconId: 'armor_celestial',
     stats: { maxHpBonus: 2400, damageReduction: 108, attackBonus: 325, goldBonusPct: 45 },
+  },
+  {
+    id: 'arm_astral_omega_aegis',
+    name: 'Omega Starbound Aegis',
+    category: 'armor',
+    rarity: 'legendary',
+    price: 78000,
+    description: 'Mythic star-forged bastion worn by conquerors of all 50 continents.',
+    iconId: 'armor_celestial',
+    stats: { maxHpBonus: 2750, damageReduction: 120, attackBonus: 370, goldBonusPct: 50 },
   },
 
   // ================= ACCESSORIES (25) =================

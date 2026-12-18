@@ -1,5 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Lock, CheckCircle2, Swords, Compass, Flame, ChevronLeft, ChevronRight } from 'lucide-react';
+import {
+  Lock,
+  CheckCircle2,
+  Swords,
+  Compass,
+  Flame,
+  ChevronLeft,
+  ChevronRight,
+  Sun,
+  Moon,
+} from 'lucide-react';
 import {
   CHALLENGE_TIERS,
   CONTINENTS,
@@ -11,7 +21,8 @@ import {
   getHeroTemplate,
 } from '../game/data';
 import {
-  CONTINENT_MAP_LAYOUT_PRESETS,
+  CONTINENT_MAP_VISUAL_SPECS,
+  ContinentMapVisualSpec,
   EXTRA_CONTINENT_ATMOSPHERE,
 } from '../game/expansions';
 import { computeHeroStats, isDungeonUnlocked } from '../game/engine';
@@ -64,40 +75,40 @@ const CONTINENT_MAP_ATMOSPHERE: Record<string, { filter: string; tint: string }>
     tint: 'radial-gradient(circle at 54% 48%, rgba(245, 158, 11, 0.14), rgba(32, 22, 10, 0.32))',
   },
   jade_peaks: {
-    filter: 'hue-rotate(115deg) saturate(1.18) brightness(0.96)',
-    tint: 'radial-gradient(circle at 50% 42%, rgba(52, 211, 153, 0.16), rgba(10, 28, 22, 0.30))',
+    filter: 'saturate(1.14) brightness(0.97) contrast(1.04)',
+    tint: 'radial-gradient(circle at 50% 42%, rgba(52, 211, 153, 0.14), rgba(10, 28, 22, 0.28))',
   },
   abyssal_trench: {
-    filter: 'hue-rotate(175deg) saturate(1.18) brightness(0.84) contrast(1.08)',
-    tint: 'radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.16), rgba(6, 18, 38, 0.44))',
+    filter: 'saturate(1.18) brightness(0.96) contrast(1.08)',
+    tint: 'radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.14), rgba(6, 18, 38, 0.36))',
   },
   prism_caverns: {
     filter: 'saturate(1.18) brightness(0.96) contrast(1.06)',
     tint: 'radial-gradient(circle at 50% 46%, rgba(232, 121, 249, 0.14), rgba(18, 12, 36, 0.32))',
   },
   ashen_steppes: {
-    filter: 'sepia(0.28) hue-rotate(-14deg) saturate(1.25) brightness(0.88) contrast(1.12)',
-    tint: 'radial-gradient(circle at 52% 48%, rgba(251, 113, 133, 0.18), rgba(24, 12, 16, 0.44))',
+    filter: 'saturate(1.14) brightness(0.92) contrast(1.08)',
+    tint: 'radial-gradient(circle at 52% 48%, rgba(251, 113, 133, 0.16), rgba(20, 10, 18, 0.36))',
   },
   emerald_sky_isles: {
-    filter: 'hue-rotate(92deg) saturate(1.24) brightness(0.98) contrast(1.04)',
-    tint: 'radial-gradient(circle at 50% 42%, rgba(74, 222, 128, 0.16), rgba(12, 30, 34, 0.28))',
+    filter: 'saturate(1.15) brightness(0.98) contrast(1.04)',
+    tint: 'radial-gradient(circle at 50% 42%, rgba(74, 222, 128, 0.14), rgba(12, 30, 34, 0.26))',
   },
   aurora_glacier: {
-    filter: 'hue-rotate(-45deg) saturate(1.18) brightness(0.98) contrast(1.06)',
-    tint: 'radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.20), rgba(10, 24, 48, 0.34))',
+    filter: 'hue-rotate(-14deg) saturate(1.22) brightness(1.12) contrast(1.04)',
+    tint: 'radial-gradient(circle at 50% 42%, rgba(125, 211, 252, 0.24), rgba(14, 28, 56, 0.24))',
   },
   golden_pharaoh_reach: {
-    filter: 'sepia(0.24) saturate(1.24) brightness(0.95) contrast(1.06)',
-    tint: 'radial-gradient(circle at 52% 46%, rgba(251, 191, 36, 0.18), rgba(44, 24, 6, 0.34))',
+    filter: 'saturate(1.14) brightness(0.97) contrast(1.05)',
+    tint: 'radial-gradient(circle at 52% 46%, rgba(251, 191, 36, 0.15), rgba(44, 24, 6, 0.28))',
   },
   voidstar_horizon: {
-    filter: 'hue-rotate(25deg) saturate(1.24) brightness(0.86) contrast(1.10)',
-    tint: 'radial-gradient(circle at 50% 48%, rgba(192, 132, 252, 0.20), rgba(10, 8, 32, 0.44))',
+    filter: 'hue-rotate(36deg) saturate(1.30) brightness(0.66) contrast(1.22)',
+    tint: 'radial-gradient(circle at 50% 48%, rgba(168, 85, 247, 0.20), rgba(6, 4, 22, 0.62))',
   },
   eternal_lexicon_zenith: {
-    filter: 'hue-rotate(202deg) saturate(1.30) brightness(0.88) contrast(1.14)',
-    tint: 'radial-gradient(circle at 50% 46%, rgba(250, 204, 21, 0.22), rgba(18, 12, 42, 0.46))',
+    filter: 'saturate(1.18) brightness(0.94) contrast(1.08)',
+    tint: 'radial-gradient(circle at 50% 46%, rgba(250, 204, 21, 0.18), rgba(14, 10, 34, 0.36))',
   },
   ...EXTRA_CONTINENT_ATMOSPHERE,
 };
@@ -116,6 +127,76 @@ const DIFFICULTY_LABEL: Record<string, string> = {
   expert: 'Expert',
   master: 'Master',
   legendary: 'Legendary',
+};
+
+interface ContinentMapArtworkProps {
+  spec: ContinentMapVisualSpec;
+  filter?: string;
+  alt: string;
+  grayscale?: boolean;
+  applyClip?: boolean;
+}
+
+const ContinentMapArtwork: React.FC<ContinentMapArtworkProps> = ({
+  spec,
+  filter,
+  alt,
+  grayscale = false,
+  applyClip = false,
+}) => {
+  const crop = spec.crop;
+  const bleed = crop?.bleed ?? 1.08;
+  const widthPct = crop ? crop.cols * 100 * bleed : 100;
+  const heightPct = crop ? crop.cols * 100 * bleed : 100;
+  const leftPct = crop ? 50 - ((crop.col + 0.5) / crop.cols) * widthPct + (spec.panX ?? 0) : 0;
+  const topPct = crop ? 50 - ((crop.row + 0.5) / crop.rows) * heightPct + (spec.panY ?? 0) : 0;
+
+  return (
+    <div
+      className="absolute inset-0 pointer-events-none select-none overflow-hidden"
+      style={{
+        clipPath: applyClip && spec.clipId ? `url(#${spec.clipId})` : undefined,
+      }}
+    >
+      <div
+        className="absolute inset-0 overflow-hidden"
+        style={{
+          filter: filter && filter !== 'none' ? filter : undefined,
+          transform: spec.flipX ? 'scaleX(-1)' : undefined,
+        }}
+      >
+        {crop ? (
+          <img
+            src={spec.src}
+            alt={alt}
+            aria-hidden={alt === '' ? true : undefined}
+            referrerPolicy="no-referrer"
+            className={`pointer-events-none select-none ${grayscale ? 'grayscale opacity-60' : ''}`}
+            style={{
+              position: 'absolute',
+              maxWidth: 'none',
+              width: `${widthPct}%`,
+              height: `${heightPct}%`,
+              left: `${leftPct}%`,
+              top: `${topPct}%`,
+              objectFit: 'cover',
+            }}
+          />
+        ) : (
+          <img
+            src={spec.src}
+            alt={alt}
+            aria-hidden={alt === '' ? true : undefined}
+            referrerPolicy="no-referrer"
+            className={`w-full h-full object-cover pointer-events-none select-none ${grayscale ? 'grayscale opacity-60' : ''}`}
+            style={{
+              transform: `scale(${spec.zoom ?? 1.04}) translate(${spec.panX ?? 0}%, ${spec.panY ?? 0}%)`,
+            }}
+          />
+        )}
+      </div>
+    </div>
+  );
 };
 
 export const WorldMapScreen: React.FC<WorldMapScreenProps> = ({
@@ -183,55 +264,152 @@ export const WorldMapScreen: React.FC<WorldMapScreenProps> = ({
   const totalClearedCount = save.completedDungeonIds.length;
 
   return (
-    <div className="space-y-5">
-      {/* Header + Active Party Bar */}
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-4 border-b border-[#2b3245]">
+    <div className="space-y-4 sm:space-y-5">
+      {/* Compact Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 pb-3 border-b border-[#2b3245]">
         <div>
-          <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#fdf7e7] mb-1">
+          <h1 className="font-display text-2xl sm:text-4xl font-bold text-[#fdf7e7]">
             World Atlas · {CONTINENTS.length} Continents
           </h1>
-          <p className="text-slate-300 text-sm sm:text-base max-w-xl">
-            Explore {CONTINENTS.length} continents and conquer {DUNGEONS.length} realms ({totalClearedCount}/{DUNGEONS.length} cleared).
+          <p className="text-slate-300 text-xs sm:text-base">
+            {totalClearedCount}/{DUNGEONS.length} realms cleared across {CONTINENTS.length} continents
           </p>
         </div>
-
-        <div className="flex items-center gap-4 rpg-hud-plate rounded-xl p-3">
-          <div className="flex items-center -space-x-2">
-            {save.activePartyIds.map((heroId) => {
-              const tpl = getHeroTemplate(heroId);
-              if (!tpl) return null;
-              return (
-                <div
-                  key={heroId}
-                  className="w-11 h-11 rounded-full bg-[#121622] border-2 border-[#a88246]/65 overflow-hidden flex items-center justify-center shadow"
-                  title={tpl.name}
-                >
-                  <HeroIllustration heroClass={tpl.heroClass} className="w-10 h-10" />
-                </div>
-              );
-            })}
-          </div>
-          <div className="text-sm">
-            <div className="font-semibold text-amber-100">
-              Active Party ({save.activePartyIds.length}/3)
-            </div>
-            <div className="text-xs text-slate-300 font-mono-num">
-              Total ATK:{' '}
-              {save.activePartyIds.reduce((sum, id) => {
-                const h = save.heroes[id];
-                return sum + (h ? computeHeroStats(h, save.inventory).attack : 0);
-              }, 0)}
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={onOpenParty}
-            className="px-3.5 py-2 rounded-lg rpg-btn-iron text-xs font-bold text-amber-200 transition-colors cursor-pointer whitespace-nowrap shrink-0"
-          >
-            Manage Party
-          </button>
-        </div>
       </div>
+
+      {/* Quick-Launch Selected Realm / Enter Dungeon Bar (Top for rapid access) */}
+      <section
+        className="rounded-2xl rpg-hud-plate p-3.5 sm:p-5 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3.5 sm:gap-5"
+        aria-label="Selected Dungeon Details"
+      >
+        <div className="flex items-start sm:items-center gap-3 sm:gap-4 flex-1 min-w-0">
+          <div className="w-16 h-16 sm:w-32 sm:h-24 rounded-xl overflow-hidden bg-[#111521] border border-[#343f5a] shrink-0 relative">
+            <img
+              src={selectedDungeon.backgroundImage}
+              alt={`${selectedDungeon.name} preview`}
+              referrerPolicy="no-referrer"
+              className={`w-full h-full object-cover ${selectedUnlocked ? '' : 'grayscale opacity-50'}`}
+            />
+            {selectedDungeon.backdropTint && (
+              <div
+                className="absolute inset-0 pointer-events-none"
+                style={{ backgroundColor: selectedDungeon.backdropTint }}
+              />
+            )}
+          </div>
+
+          <div className="space-y-1 min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-bold text-amber-300">
+              <span>
+                Realm {selectedGlobalIndex + 1}/{DUNGEONS.length}
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <button
+                  type="button"
+                  disabled={selectedGlobalIndex <= 0}
+                  onClick={() => handleStepRealm(-1)}
+                  aria-label="Previous realm"
+                  className="p-1 rounded bg-[#252d42] border border-[#3a4563] text-amber-200 disabled:opacity-35 hover:bg-[#313b56] cursor-pointer"
+                >
+                  <ChevronLeft className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  disabled={selectedGlobalIndex >= DUNGEONS.length - 1}
+                  onClick={() => handleStepRealm(1)}
+                  aria-label="Next realm"
+                  className="p-1 rounded bg-[#252d42] border border-[#3a4563] text-amber-200 disabled:opacity-35 hover:bg-[#313b56] cursor-pointer"
+                >
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+              </span>
+              <span aria-hidden="true">·</span>
+              <span>{DIFFICULTY_LABEL[selectedDungeon.difficulty]}</span>
+              {selectedCompleted && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span className="text-emerald-300 inline-flex items-center gap-1">
+                    <CheckCircle2 className="w-3.5 h-3.5" /> Cleared
+                  </span>
+                </>
+              )}
+            </div>
+
+            <h2 className="font-display text-lg sm:text-2xl font-bold text-[#fdf7e7] truncate">
+              {selectedDungeon.name}
+            </h2>
+
+            <p className="text-xs sm:text-sm text-slate-300 max-w-2xl line-clamp-1 sm:line-clamp-none">
+              {selectedDungeon.description}
+            </p>
+
+            <div className="text-[11px] sm:text-xs font-mono-num text-slate-300">
+              Boss: {bossTemplate.name} ({scaledBossHp} HP) · +{scaledGold} Gold · +{scaledXp} XP
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-between gap-2.5 shrink-0 lg:min-w-[250px]">
+          <div className="flex items-center justify-between sm:justify-start lg:flex-col lg:items-end gap-2 lg:gap-1">
+            <div className="text-[11px] font-semibold text-slate-300 inline-flex items-center gap-1">
+              <Flame className="w-3.5 h-3.5 text-amber-400" />
+              <span>Difficulty</span>
+            </div>
+            <div
+              className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#121724] border border-[#2f3850]"
+              role="group"
+              aria-label="Battle Difficulty Mode"
+            >
+              {(['normal', 'heroic', 'nightmare'] as const).map((tierId) => {
+                const cfg = CHALLENGE_TIERS[tierId];
+                const active = activeTierId === tierId;
+                return (
+                  <button
+                    key={tierId}
+                    type="button"
+                    onClick={() => onChangeChallengeTier(tierId)}
+                    title={cfg.tagline}
+                    className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap min-h-[34px] ${
+                      active
+                        ? tierId === 'nightmare'
+                          ? 'bg-rose-500 text-white'
+                          : tierId === 'heroic'
+                            ? 'bg-amber-500 text-slate-950'
+                            : 'bg-emerald-500 text-slate-950'
+                        : 'text-slate-300 hover:text-white hover:bg-[#1e263a]'
+                    }`}
+                  >
+                    {cfg.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {selectedUnlocked ? (
+            <button
+              type="button"
+              onClick={() => onEnterDungeon(selectedDungeon.id)}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl rpg-btn-gold active:scale-[0.98] font-bold text-sm sm:text-base transition-all cursor-pointer whitespace-nowrap min-h-[44px]"
+            >
+              <Swords className="w-5 h-5" />
+              <span>{selectedCompleted ? 'Replay Dungeon' : 'Enter Dungeon'}</span>
+            </button>
+          ) : (
+            <div className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#252c3f] border border-[#38435e] text-slate-300 text-xs sm:text-sm font-semibold text-center min-h-[44px]">
+              <Lock className="w-4 h-4 text-amber-400 shrink-0" />
+              <span>
+                Clear {DUNGEONS[selectedGlobalIndex - 1]?.name ?? 'previous realm'} to unlock
+              </span>
+            </div>
+          )}
+
+          <div className="hidden lg:inline-flex items-center gap-1.5 text-xs text-slate-400">
+            <Compass className="w-3.5 h-3.5" />
+            <span>{activeTier.tagline}</span>
+          </div>
+        </div>
+      </section>
 
       {/* 50-Continent Selector Strip */}
       <div className="space-y-2">
@@ -246,6 +424,9 @@ export const WorldMapScreen: React.FC<WorldMapScreenProps> = ({
             const unlockedInCont = realms.some((d) => isDungeonUnlocked(d, save));
             const isActive = cont.id === activeContinent.id;
             const thumbSrc = CONTINENT_MAP_IMAGES[cont.id] ?? realms[0]?.backgroundImage;
+            const thumbSpec: ContinentMapVisualSpec | undefined =
+              CONTINENT_MAP_VISUAL_SPECS[cont.id] ??
+              (thumbSrc ? { src: thumbSrc, zoom: 1.04 } : undefined);
 
             return (
               <button
@@ -265,24 +446,25 @@ export const WorldMapScreen: React.FC<WorldMapScreenProps> = ({
                       : 'bg-[#121620] border-[#262d3d] text-slate-400 hover:text-slate-200'
                 }`}
               >
-                {thumbSrc && (
+                {thumbSpec && (
                   <div
-                    className="w-8 h-8 rounded-lg overflow-hidden border border-black/30 shrink-0"
+                    className="relative w-8 h-8 rounded-lg overflow-hidden border border-black/30 shrink-0"
                     style={{
                       background: `linear-gradient(180deg, ${cont.seaTopColor}, ${cont.seaBottomColor})`,
                     }}
                   >
-                    <img
-                      src={thumbSrc}
-                      alt=""
-                      aria-hidden="true"
-                      referrerPolicy="no-referrer"
-                      style={{
-                        filter: CONTINENT_MAP_ATMOSPHERE[cont.id]?.filter,
-                        transform: CONTINENT_MAP_LAYOUT_PRESETS[cont.id]?.transform,
-                      }}
-                      className={`w-full h-full object-cover ${unlockedInCont || isActive ? '' : 'grayscale opacity-60'}`}
-                    />
+                    <div
+                      className="overflow-hidden"
+                      style={{ position: 'absolute', top: 0, bottom: 0, left: '-38.89%', width: '177.78%' }}
+                    >
+                      <ContinentMapArtwork
+                        spec={thumbSpec}
+                        filter={CONTINENT_MAP_ATMOSPHERE[cont.id]?.filter}
+                        alt=""
+                        grayscale={!unlockedInCont && !isActive}
+                        applyClip={false}
+                      />
+                    </div>
                   </div>
                 )}
                 <div>
@@ -307,11 +489,27 @@ export const WorldMapScreen: React.FC<WorldMapScreenProps> = ({
 
         {/* Continent Banner */}
         <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-          <div>
+          <div className="flex flex-wrap items-center gap-2">
             <span className="font-display text-lg font-bold text-amber-200">
               Continent {activeContinent.order}: {activeContinent.name}
             </span>
-            <span className="text-slate-400 text-sm ml-2 hidden sm:inline">
+            {CONTINENT_MAP_VISUAL_SPECS[activeContinent.id]?.storyChapter && (() => {
+              const chapter = CONTINENT_MAP_VISUAL_SPECS[activeContinent.id].storyChapter!;
+              const isLight = chapter.mode === 'light';
+              return (
+                <span
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md border text-[11px] font-semibold tracking-wide ${
+                    isLight
+                      ? 'bg-amber-950/75 border-amber-400/50 text-amber-200 shadow-[0_0_12px_rgba(251,191,36,0.18)]'
+                      : 'bg-indigo-950/85 border-indigo-400/50 text-indigo-200 shadow-[0_0_12px_rgba(129,140,248,0.22)]'
+                  }`}
+                >
+                  {isLight ? <Sun className="w-3.5 h-3.5 text-amber-300" /> : <Moon className="w-3.5 h-3.5 text-indigo-300" />}
+                  {chapter.label}
+                </span>
+              );
+            })()}
+            <span className="text-slate-400 text-sm hidden sm:inline">
               — {activeContinent.description}
             </span>
           </div>
@@ -353,9 +551,9 @@ export const WorldMapScreen: React.FC<WorldMapScreenProps> = ({
         </div>
       </div>
 
-      {/* Interactive Painted Cartography Map for Active Continent */}
-      <div className="w-full max-w-[840px] mx-auto rounded-2xl overflow-x-auto overflow-y-hidden border-4 border-[#6d502f] shadow-[0_18px_40px_rgba(0,0,0,0.62)] bg-[#141923]">
-        <div className="relative w-full min-w-[680px] aspect-[16/9]">
+      {/* Interactive Painted Cartography Map for Active Continent (Smaller on mobile) */}
+      <div className="w-full max-w-[350px] sm:max-w-[840px] mx-auto rounded-2xl overflow-hidden border-2 sm:border-4 border-[#6d502f] shadow-[0_14px_34px_rgba(0,0,0,0.62)] bg-[#141923]">
+        <div className="relative w-full aspect-[16/9]">
           {/* Ocean / Sea Depth Gradient tailored to Active Continent */}
           <div
             className="absolute inset-0 pointer-events-none"
@@ -371,18 +569,17 @@ export const WorldMapScreen: React.FC<WorldMapScreenProps> = ({
 
           {/* Per-Continent Cartography Base Artwork (with bespoke landmass silhouette masks & crops) */}
           {(() => {
-            const layoutPreset = CONTINENT_MAP_LAYOUT_PRESETS[activeContinent.id];
+            const activeSpec: ContinentMapVisualSpec =
+              CONTINENT_MAP_VISUAL_SPECS[activeContinent.id] ?? {
+                src: CONTINENT_MAP_IMAGES[activeContinent.id] ?? WORLD_CONTINENT_MAP_IMAGE,
+                zoom: 1.04,
+              };
             return (
-              <img
-                src={CONTINENT_MAP_IMAGES[activeContinent.id] ?? WORLD_CONTINENT_MAP_IMAGE}
+              <ContinentMapArtwork
+                spec={activeSpec}
+                filter={CONTINENT_MAP_ATMOSPHERE[activeContinent.id]?.filter}
                 alt={`${activeContinent.name} cartography map`}
-                referrerPolicy="no-referrer"
-                style={{
-                  filter: CONTINENT_MAP_ATMOSPHERE[activeContinent.id]?.filter ?? 'none',
-                  transform: layoutPreset?.transform,
-                  clipPath: layoutPreset?.clipId ? `url(#${layoutPreset.clipId})` : undefined,
-                }}
-                className="absolute inset-0 w-full h-full object-cover select-none pointer-events-none"
+                applyClip={true}
               />
             );
           })()}
@@ -554,15 +751,17 @@ export const WorldMapScreen: React.FC<WorldMapScreenProps> = ({
                   left: `${(dungeon.mapCoord.x / 1000) * 100}%`,
                   top: `${(dungeon.mapCoord.y / 560) * 100}%`,
                 }}
-                className="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center z-10"
+                className={`absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center ${
+                  isSelected ? 'z-20' : 'z-10'
+                }`}
               >
                 <button
                   type="button"
                   onClick={() => setSelectedDungeonId(dungeon.id)}
                   aria-label={`Select ${dungeon.name} (Realm ${globalIdx + 1}, ${DIFFICULTY_LABEL[dungeon.difficulty]}${completed ? ', Cleared' : unlocked ? ', Unlocked' : ', Locked'})`}
-                  className={`relative w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center border-[3px] transition-transform cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300 bg-[#171c29] ${
+                  className={`relative w-7 h-7 sm:w-14 sm:h-14 rounded-full flex items-center justify-center border-2 sm:border-[3px] transition-transform cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300 bg-[#171c29] ${
                     isSelected
-                      ? 'scale-115 ring-4 ring-amber-300 shadow-[0_0_24px_rgba(245,158,11,0.85)]'
+                      ? 'scale-115 ring-2 sm:ring-4 ring-amber-300 shadow-[0_0_24px_rgba(245,158,11,0.85)]'
                       : 'hover:scale-108 shadow-[0_6px_16px_rgba(0,0,0,0.65)]'
                   } ${
                     completed
@@ -595,18 +794,18 @@ export const WorldMapScreen: React.FC<WorldMapScreenProps> = ({
 
                   {completed && (
                     <span
-                      className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center border-2 border-[#0e1522] shadow"
+                      className="absolute -top-1 -right-1 w-3.5 h-3.5 sm:w-5 sm:h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center border border-[#0e1522] sm:border-2 shadow"
                       aria-hidden="true"
                     >
-                      <CheckCircle2 className="w-3 h-3" />
+                      <CheckCircle2 className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
                     </span>
                   )}
                   {!unlocked && (
                     <span
-                      className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#241e18] text-amber-200 flex items-center justify-center border-2 border-[#a89070] shadow"
+                      className="absolute -top-1 -right-1 w-3.5 h-3.5 sm:w-5 sm:h-5 rounded-full bg-[#241e18] text-amber-200 flex items-center justify-center border border-[#a89070] sm:border-2 shadow"
                       aria-hidden="true"
                     >
-                      <Lock className="w-2.5 h-2.5" />
+                      <Lock className="w-2 h-2 sm:w-2.5 sm:h-2.5" />
                     </span>
                   )}
                 </button>
@@ -614,13 +813,18 @@ export const WorldMapScreen: React.FC<WorldMapScreenProps> = ({
                 <button
                   type="button"
                   onClick={() => setSelectedDungeonId(dungeon.id)}
-                  className={`mt-1 px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-bold max-w-[148px] truncate shadow-md border cursor-pointer transition-colors ${
+                  className={`mt-0.5 sm:mt-1 px-1.5 sm:px-2 py-0.5 rounded-md text-[9px] sm:text-[11px] font-bold max-w-[110px] sm:max-w-[148px] truncate shadow-md border cursor-pointer transition-colors ${
                     isSelected
                       ? 'bg-[#1a130b]/95 text-amber-200 border-amber-400'
                       : 'bg-[#17120c]/88 text-[#fdf2d6] border-[#785c3b] hover:bg-[#2a1f14]'
                   }`}
                 >
-                  {globalIdx + 1}. {dungeon.name}
+                  <span className="sm:hidden">
+                    {isSelected ? `${globalIdx + 1}. ${dungeon.name}` : globalIdx + 1}
+                  </span>
+                  <span className="hidden sm:inline">
+                    {globalIdx + 1}. {dungeon.name}
+                  </span>
                 </button>
               </div>
             );
@@ -628,136 +832,47 @@ export const WorldMapScreen: React.FC<WorldMapScreenProps> = ({
         </div>
       </div>
 
-      {/* Selected Realm Action Panel + Difficulty Mode Selector */}
+      {/* Active Party / Manage Party Bar (Placed below map) */}
       <section
-        className="rounded-2xl rpg-hud-plate p-5 sm:p-6 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-5"
-        aria-label="Selected Dungeon Details"
+        className="w-full max-w-[840px] mx-auto flex items-center justify-between gap-3 sm:gap-4 rpg-hud-plate rounded-xl p-3 sm:p-4"
+        aria-label="Active Party Summary"
       >
-        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 flex-1">
-          <div className="w-full sm:w-40 h-28 rounded-xl overflow-hidden bg-[#111521] border border-[#343f5a] shrink-0 relative">
-            <img
-              src={selectedDungeon.backgroundImage}
-              alt={`${selectedDungeon.name} preview`}
-              referrerPolicy="no-referrer"
-              className={`w-full h-full object-cover ${selectedUnlocked ? '' : 'grayscale opacity-50'}`}
-            />
-            {selectedDungeon.backdropTint && (
-              <div
-                className="absolute inset-0 pointer-events-none"
-                style={{ backgroundColor: selectedDungeon.backdropTint }}
-              />
-            )}
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="flex items-center -space-x-2 shrink-0">
+            {save.activePartyIds.map((heroId) => {
+              const tpl = getHeroTemplate(heroId);
+              if (!tpl) return null;
+              return (
+                <div
+                  key={heroId}
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#121622] border-2 border-[#a88246]/65 overflow-hidden flex items-center justify-center shadow"
+                  title={tpl.name}
+                >
+                  <HeroIllustration heroClass={tpl.heroClass} className="w-9 h-9 sm:w-10 sm:h-10" />
+                </div>
+              );
+            })}
           </div>
-
-          <div className="space-y-1.5">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-amber-300">
-              <span>
-                Realm {selectedGlobalIndex + 1} of {DUNGEONS.length}
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <button
-                  type="button"
-                  disabled={selectedGlobalIndex <= 0}
-                  onClick={() => handleStepRealm(-1)}
-                  aria-label="Previous realm"
-                  className="p-0.5 rounded bg-[#252d42] border border-[#3a4563] text-amber-200 disabled:opacity-35 hover:bg-[#313b56] cursor-pointer"
-                >
-                  <ChevronLeft className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  type="button"
-                  disabled={selectedGlobalIndex >= DUNGEONS.length - 1}
-                  onClick={() => handleStepRealm(1)}
-                  aria-label="Next realm"
-                  className="p-0.5 rounded bg-[#252d42] border border-[#3a4563] text-amber-200 disabled:opacity-35 hover:bg-[#313b56] cursor-pointer"
-                >
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </button>
-              </span>
-              <span aria-hidden="true">·</span>
-              <span>{DIFFICULTY_LABEL[selectedDungeon.difficulty]} Vocabulary</span>
-              {selectedCompleted && (
-                <>
-                  <span aria-hidden="true">·</span>
-                  <span className="text-emerald-300 inline-flex items-center gap-1">
-                    <CheckCircle2 className="w-3.5 h-3.5" /> Cleared
-                  </span>
-                </>
-              )}
+          <div className="text-xs sm:text-sm min-w-0">
+            <div className="font-semibold text-amber-100 truncate">
+              Active Party ({save.activePartyIds.length}/3)
             </div>
-
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#fdf7e7]">
-              {selectedDungeon.name}
-            </h2>
-
-            <p className="text-sm text-slate-300 max-w-2xl">{selectedDungeon.description}</p>
-
-            <div className="text-xs font-mono-num text-slate-300 pt-0.5">
-              Boss: {bossTemplate.name} ({scaledBossHp} HP) · Reward: +{scaledGold} Gold &amp; +{scaledXp} XP
+            <div className="text-[11px] sm:text-xs text-slate-300 font-mono-num">
+              Total ATK:{' '}
+              {save.activePartyIds.reduce((sum, id) => {
+                const h = save.heroes[id];
+                return sum + (h ? computeHeroStats(h, save.inventory).attack : 0);
+              }, 0)}
             </div>
           </div>
         </div>
-
-        <div className="flex flex-col items-stretch sm:items-end justify-center gap-3 shrink-0 min-w-[250px]">
-          <div className="flex flex-col sm:items-end gap-1">
-            <div className="text-[11px] font-semibold text-slate-300 inline-flex items-center gap-1">
-              <Flame className="w-3.5 h-3.5 text-amber-400" />
-              <span>Battle Difficulty</span>
-            </div>
-            <div
-              className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#121724] border border-[#2f3850]"
-              role="group"
-              aria-label="Battle Difficulty Mode"
-            >
-              {(['normal', 'heroic', 'nightmare'] as const).map((tierId) => {
-                const cfg = CHALLENGE_TIERS[tierId];
-                const active = activeTierId === tierId;
-                return (
-                  <button
-                    key={tierId}
-                    type="button"
-                    onClick={() => onChangeChallengeTier(tierId)}
-                    title={cfg.tagline}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
-                      active
-                        ? tierId === 'nightmare'
-                          ? 'bg-rose-500 text-white'
-                          : tierId === 'heroic'
-                            ? 'bg-amber-500 text-slate-950'
-                            : 'bg-emerald-500 text-slate-950'
-                        : 'text-slate-300 hover:text-white hover:bg-[#1e263a]'
-                    }`}
-                  >
-                    {cfg.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {selectedUnlocked ? (
-            <button
-              type="button"
-              onClick={() => onEnterDungeon(selectedDungeon.id)}
-              className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl rpg-btn-gold active:scale-[0.98] font-bold text-base transition-all cursor-pointer whitespace-nowrap"
-            >
-              <Swords className="w-5 h-5" />
-              <span>{selectedCompleted ? 'Replay Dungeon' : 'Enter Dungeon'}</span>
-            </button>
-          ) : (
-            <div className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#252c3f] border border-[#38435e] text-slate-300 text-sm font-semibold text-center">
-              <Lock className="w-4 h-4 text-amber-400 shrink-0" />
-              <span>
-                Clear {DUNGEONS[selectedGlobalIndex - 1]?.name ?? 'previous realm'} to unlock
-              </span>
-            </div>
-          )}
-
-          <div className="inline-flex items-center gap-1.5 text-xs text-slate-400">
-            <Compass className="w-3.5 h-3.5" />
-            <span>{activeTier.tagline}</span>
-          </div>
-        </div>
+        <button
+          type="button"
+          onClick={onOpenParty}
+          className="px-4 py-2.5 rounded-lg rpg-btn-iron text-xs sm:text-sm font-bold text-amber-200 transition-colors cursor-pointer whitespace-nowrap shrink-0 min-h-[44px]"
+        >
+          Manage Party
+        </button>
       </section>
     </div>
   );

@@ -12,12 +12,42 @@ interface GameNavShellProps {
   children: React.ReactNode;
 }
 
-const NAV_ITEMS: { id: AppScreen; label: string; icon: React.ReactNode }[] = [
-  { id: 'map', label: 'World Map', icon: <Map className="w-4 h-4" /> },
-  { id: 'tavern', label: 'The Tavern', icon: <Beer className="w-4 h-4" /> },
-  { id: 'shop', label: 'Shop', icon: <ShoppingBag className="w-4 h-4" /> },
-  { id: 'inventory', label: 'Party & Gear', icon: <Shield className="w-4 h-4" /> },
-  { id: 'journal', label: 'Word Journal', icon: <BookOpen className="w-4 h-4" /> },
+const NAV_ITEMS: { id: AppScreen; label: string; mobileLabel: string; icon: React.ReactNode; mobileIcon: React.ReactNode }[] = [
+  {
+    id: 'map',
+    label: 'World Map',
+    mobileLabel: 'World Map',
+    icon: <Map className="w-4 h-4" />,
+    mobileIcon: <Map className="w-5 h-5" />,
+  },
+  {
+    id: 'tavern',
+    label: 'The Tavern',
+    mobileLabel: 'Tavern',
+    icon: <Beer className="w-4 h-4" />,
+    mobileIcon: <Beer className="w-5 h-5" />,
+  },
+  {
+    id: 'shop',
+    label: 'Shop',
+    mobileLabel: 'Shop',
+    icon: <ShoppingBag className="w-4 h-4" />,
+    mobileIcon: <ShoppingBag className="w-5 h-5" />,
+  },
+  {
+    id: 'inventory',
+    label: 'Party & Gear',
+    mobileLabel: 'Party',
+    icon: <Shield className="w-4 h-4" />,
+    mobileIcon: <Shield className="w-5 h-5" />,
+  },
+  {
+    id: 'journal',
+    label: 'Word Journal',
+    mobileLabel: 'Journal',
+    icon: <BookOpen className="w-4 h-4" />,
+    mobileIcon: <BookOpen className="w-5 h-5" />,
+  },
 ];
 
 export const GameNavShell: React.FC<GameNavShellProps> = ({
@@ -30,23 +60,23 @@ export const GameNavShell: React.FC<GameNavShellProps> = ({
 }) => {
   return (
     <div className="min-h-screen bg-[#0e1118] text-[#f5efe2] flex flex-col">
-      <header className="border-b rpg-hud-bar px-4 sm:px-8 py-3">
-        <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <header className="border-b rpg-hud-bar px-3 sm:px-8 py-2.5 sm:py-3">
+        <div className="max-w-6xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
           {/* Zone 1: Brand Title */}
           <button
             type="button"
             onClick={() => onNavigate('title')}
-            className="flex items-center gap-2.5 text-left group cursor-pointer whitespace-nowrap shrink-0"
+            className="flex items-center gap-2 sm:gap-2.5 text-left group cursor-pointer whitespace-nowrap shrink-0 min-w-0"
             title="Return to Main Menu"
           >
-            <ItemIllustration iconId="crest" className="w-9 h-9" />
-            <span className="font-display text-lg font-bold text-[#fdf7e7] group-hover:text-amber-300 transition-colors">
+            <ItemIllustration iconId="crest" className="w-8 h-8 sm:w-9 sm:h-9 shrink-0" />
+            <span className="font-display text-base sm:text-lg font-bold text-[#fdf7e7] group-hover:text-amber-300 transition-colors truncate">
               Spellbound Dungeon
             </span>
           </button>
 
-          {/* Zone 2: Town & Map Navigation */}
-          <nav className="flex items-center gap-1 sm:gap-2 overflow-x-auto py-0.5" aria-label="Town Navigation">
+          {/* Zone 2: Desktop Town & Map Navigation */}
+          <nav className="hidden md:flex items-center gap-1 lg:gap-2 py-0.5" aria-label="Town Navigation">
             {NAV_ITEMS.map((item) => {
               const active = currentScreen === item.id;
               return (
@@ -68,20 +98,20 @@ export const GameNavShell: React.FC<GameNavShellProps> = ({
           </nav>
 
           {/* Zone 3: Gold & Sound */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <div
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg rpg-inset-well"
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-lg rpg-inset-well"
               aria-label={`Gold: ${gold}`}
             >
-              <ItemIllustration iconId="gold" className="w-5 h-5" />
-              <span className="font-mono-num font-bold text-amber-300 text-sm">{gold}</span>
+              <ItemIllustration iconId="gold" className="w-4 h-4 sm:w-5 sm:h-5" />
+              <span className="font-mono-num font-bold text-amber-300 text-xs sm:text-sm">{gold}</span>
             </div>
 
             <button
               type="button"
               onClick={onToggleMute}
               aria-label={muted ? 'Unmute sound effects' : 'Mute sound effects'}
-              className="p-2 rounded-lg rpg-btn-iron cursor-pointer min-h-[38px] min-w-[38px] flex items-center justify-center"
+              className="p-2 rounded-lg rpg-btn-iron cursor-pointer min-h-[40px] min-w-[40px] flex items-center justify-center"
             >
               {muted ? <VolumeX className="w-4 h-4 text-rose-400" /> : <Volume2 className="w-4 h-4 text-amber-300" />}
             </button>
@@ -90,7 +120,7 @@ export const GameNavShell: React.FC<GameNavShellProps> = ({
               type="button"
               onClick={() => onNavigate('title')}
               aria-label="Main Menu"
-              className="p-2 rounded-lg rpg-btn-iron cursor-pointer min-h-[38px] min-w-[38px] flex items-center justify-center"
+              className="p-2 rounded-lg rpg-btn-iron cursor-pointer min-h-[40px] min-w-[40px] flex items-center justify-center"
             >
               <Home className="w-4 h-4" />
             </button>
@@ -98,9 +128,39 @@ export const GameNavShell: React.FC<GameNavShellProps> = ({
         </div>
       </header>
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-8 py-6 sm:py-8">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-8 pt-4 pb-24 sm:py-8 md:pb-8">
         {children}
       </main>
+
+      {/* Mobile Bottom Navigation Bar */}
+      <nav
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 rpg-hud-bar border-t border-[#5a4a33]/85 shadow-[0_-6px_20px_rgba(0,0,0,0.65)] pb-[env(safe-area-inset-bottom)]"
+        aria-label="Mobile Navigation"
+      >
+        <div className="grid grid-cols-5 items-center h-16 px-1">
+          {NAV_ITEMS.map((item) => {
+            const active = currentScreen === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onNavigate(item.id)}
+                aria-current={active ? 'page' : undefined}
+                className={`flex flex-col items-center justify-center gap-0.5 min-h-[48px] rounded-lg mx-0.5 px-1 transition-colors cursor-pointer ${
+                  active
+                    ? 'text-amber-300 bg-[#2a2216]/85 border border-amber-400/40'
+                    : 'text-slate-300 hover:text-amber-200'
+                }`}
+              >
+                {item.mobileIcon}
+                <span className="text-[10px] font-semibold leading-tight tracking-tight whitespace-nowrap">
+                  {item.mobileLabel}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
     </div>
   );
 };

@@ -358,7 +358,7 @@ const CONTINENT_SEEDS: ContinentSeed[] = [
     description: 'Moon-blessed birch forests where shadow panthers and silver owls roam.',
     difficultyLabel: 'Master',
     difficulty: 'master',
-    mapBase: '/src/assets/images/maps_quad_wilds_forest_1797551916994.jpg',
+    mapBase: '/src/assets/images/maps_grid_forest_wilds_1797588577249.jpg',
     mapFilter: 'saturate(1.08) brightness(0.96) contrast(1.04)',
     mapTint: 'radial-gradient(circle at 50% 45%, rgba(165, 180, 252, 0.12), rgba(14, 18, 42, 0.28))',
     seaTopColor: '#4e6c8f',
@@ -386,7 +386,7 @@ const CONTINENT_SEEDS: ContinentSeed[] = [
     description: 'Crisp ocean straits where frost mammoths and glacial rhinos guard coastal halls.',
     difficultyLabel: 'Master',
     difficulty: 'master',
-    mapBase: '/src/assets/images/maps_quad_ice_tundra_1797551919259.jpg',
+    mapBase: '/src/assets/images/maps_grid_ice_stone_1797588575761.jpg',
     mapFilter: 'saturate(1.10) brightness(0.96) contrast(1.04)',
     mapTint: 'radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.10), rgba(8, 22, 46, 0.28))',
     seaTopColor: '#3d799e',
@@ -414,7 +414,7 @@ const CONTINENT_SEEDS: ContinentSeed[] = [
     description: 'Sun-baked scarlet canyons echoed by desert scarabs and lightning thunderbirds.',
     difficultyLabel: 'Master',
     difficulty: 'master',
-    mapBase: '/src/assets/images/maps_quad_desert_dunes_1797551919967.jpg',
+    mapBase: '/src/assets/images/maps_grid_desert_dunes_1797588579526.jpg',
     mapFilter: 'saturate(1.12) brightness(0.96) contrast(1.04)',
     mapTint: 'radial-gradient(circle at 52% 48%, rgba(249, 115, 22, 0.12), rgba(48, 16, 10, 0.26))',
     seaTopColor: '#8d5b52',
@@ -442,7 +442,7 @@ const CONTINENT_SEEDS: ContinentSeed[] = [
     description: 'Warm lantern markets across golden dunes guarded by jeweled beetles and brass owls.',
     difficultyLabel: 'Master',
     difficulty: 'master',
-    mapBase: '/src/assets/images/maps_quad_desert_dunes_1797551919967.jpg',
+    mapBase: '/src/assets/images/maps_grid_desert_dunes_1797588579526.jpg',
     mapFilter: 'saturate(1.12) brightness(0.98)',
     mapTint: 'radial-gradient(circle at 50% 48%, rgba(251, 191, 36, 0.12), rgba(42, 24, 8, 0.24))',
     seaTopColor: '#917f5f',
@@ -470,7 +470,7 @@ const CONTINENT_SEEDS: ContinentSeed[] = [
     description: 'Blazing volcanic crucibles house magma colossi and heavy-horned ember rhinos.',
     difficultyLabel: 'Master',
     difficulty: 'master',
-    mapBase: '/src/assets/images/maps_grid_shadow_realm_1797551922915.jpg',
+    mapBase: '/src/assets/images/maps_grid_shadow_cosmos_1797588595447.jpg',
     mapFilter: 'saturate(1.14) brightness(0.96) contrast(1.06)',
     mapTint: 'radial-gradient(circle at 50% 50%, rgba(239, 68, 68, 0.14), rgba(26, 8, 8, 0.30))',
     seaTopColor: '#6d4440',
@@ -498,7 +498,7 @@ const CONTINENT_SEEDS: ContinentSeed[] = [
     description: 'Subterranean mushroom kingdoms illuminated by glowing quartz crystals and myconids.',
     difficultyLabel: 'Master',
     difficulty: 'master',
-    mapBase: '/src/assets/images/maps_grid_shadow_realm_1797551922915.jpg',
+    mapBase: '/src/assets/images/maps_grid_shadow_cosmos_1797588595447.jpg',
     mapFilter: 'saturate(1.14) brightness(0.94) contrast(1.06)',
     mapTint: 'radial-gradient(circle at 50% 48%, rgba(45, 212, 191, 0.14), rgba(8, 20, 32, 0.34))',
     seaTopColor: '#366875',
@@ -554,7 +554,7 @@ const CONTINENT_SEEDS: ContinentSeed[] = [
     description: 'Steampunk dirigibles moor beside towering brass lighthouses high in the clouds.',
     difficultyLabel: 'Master',
     difficulty: 'master',
-    mapBase: '/src/assets/images/maps_grid_sky_mythic_1797551923170.jpg',
+    mapBase: '/src/assets/images/maps_grid_sky_mythic_1797588580841.jpg',
     mapFilter: 'saturate(1.10) brightness(0.97) contrast(1.04)',
     mapTint: 'radial-gradient(circle at 50% 45%, rgba(245, 158, 11, 0.12), rgba(16, 22, 38, 0.24))',
     seaTopColor: '#6380a3',
@@ -582,7 +582,7 @@ const CONTINENT_SEEDS: ContinentSeed[] = [
     description: 'Expansive snowy plains patrolled by rune-tusked mammoths and white frost lynxes.',
     difficultyLabel: 'Master',
     difficulty: 'master',
-    mapBase: '/src/assets/images/maps_quad_ice_tundra_1797551919259.jpg',
+    mapBase: '/src/assets/images/maps_grid_ice_stone_1797588575761.jpg',
     mapFilter: 'saturate(1.06) brightness(0.98) contrast(1.04)',
     mapTint: 'radial-gradient(circle at 50% 45%, rgba(186, 230, 253, 0.12), rgba(14, 28, 52, 0.26))',
     seaTopColor: '#6287ad',
@@ -610,7 +610,7 @@ const CONTINENT_SEEDS: ContinentSeed[] = [
     description: 'Submerged marble arches glow with royal naga guardians and lantern eels.',
     difficultyLabel: 'Legendary',
     difficulty: 'legendary',
-    mapBase: '/src/assets/images/maps_quad_seas_depths_1797551920317.jpg',
+    mapBase: '/src/assets/images/maps_grid_seas_depths_1797588576896.jpg',
     mapFilter: 'saturate(1.12) brightness(0.97)',
     mapTint: 'radial-gradient(circle at 50% 48%, rgba(45, 212, 191, 0.10), rgba(6, 28, 44, 0.26))',
     seaTopColor: '#3b99ab',
@@ -638,7 +638,7 @@ const CONTINENT_SEEDS: ContinentSeed[] = [
     description: 'Vine-draped emerald ziggurats shelter radiant prism constructs and jeweled beetles.',
     difficultyLabel: 'Legendary',
     difficulty: 'legendary',
-    mapBase: '/src/assets/images/maps_quad_wilds_forest_1797551916994.jpg',
+    mapBase: '/src/assets/images/maps_grid_forest_wilds_1797588577249.jpg',
     mapFilter: 'saturate(1.14) brightness(0.96) contrast(1.05)',
     mapTint: 'radial-gradient(circle at 50% 45%, rgba(52, 211, 153, 0.12), rgba(10, 28, 22, 0.26))',
     seaTopColor: '#4c8f7d',
@@ -666,7 +666,7 @@ const CONTINENT_SEEDS: ContinentSeed[] = [
     description: 'Violet rune-marked panthers and dusk spirits test lightning-fast reflexes.',
     difficultyLabel: 'Legendary',
     difficulty: 'legendary',
-    mapBase: '/src/assets/images/maps_grid_shadow_realm_1797551922915.jpg',
+    mapBase: '/src/assets/images/maps_grid_shadow_cosmos_1797588595447.jpg',
     mapFilter: 'saturate(1.14) brightness(0.92) contrast(1.08)',
     mapTint: 'radial-gradient(circle at 50% 48%, rgba(168, 85, 247, 0.14), rgba(14, 10, 34, 0.34))',
     seaTopColor: '#4d487d',
@@ -694,7 +694,7 @@ const CONTINENT_SEEDS: ContinentSeed[] = [
     description: 'Towering mountain needles crackle with blue lightning bolts and storm eagles.',
     difficultyLabel: 'Legendary',
     difficulty: 'legendary',
-    mapBase: '/src/assets/images/maps_grid_sky_mythic_1797551923170.jpg',
+    mapBase: '/src/assets/images/maps_grid_sky_mythic_1797588580841.jpg',
     mapFilter: 'saturate(1.16) brightness(0.96) contrast(1.08)',
     mapTint: 'radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.14), rgba(12, 20, 48, 0.32))',
     seaTopColor: '#47689c',
@@ -750,7 +750,7 @@ const CONTINENT_SEEDS: ContinentSeed[] = [
     description: 'Blazing firebirds illuminate autumn-red citadel forests with golden flames and ruby golems.',
     difficultyLabel: 'Legendary',
     difficulty: 'legendary',
-    mapBase: '/src/assets/images/maps_quad_wilds_forest_1797551916994.jpg',
+    mapBase: '/src/assets/images/maps_grid_forest_wilds_1797588577249.jpg',
     mapFilter: 'saturate(1.18) brightness(0.98) contrast(1.04)',
     mapTint: 'radial-gradient(circle at 50% 46%, rgba(251, 146, 60, 0.14), rgba(44, 14, 6, 0.24))',
     seaTopColor: '#8c5a3e',
@@ -778,7 +778,7 @@ const CONTINENT_SEEDS: ContinentSeed[] = [
     description: 'Floating spectral lanterns illuminate ancient standing stones and shrouded reapers.',
     difficultyLabel: 'Legendary',
     difficulty: 'legendary',
-    mapBase: '/src/assets/images/maps_grid_shadow_realm_1797551922915.jpg',
+    mapBase: '/src/assets/images/maps_grid_shadow_cosmos_1797588595447.jpg',
     mapFilter: 'saturate(1.08) brightness(0.94) contrast(1.06)',
     mapTint: 'radial-gradient(circle at 50% 48%, rgba(56, 189, 248, 0.12), rgba(10, 16, 34, 0.36))',
     seaTopColor: '#455973',
@@ -806,7 +806,7 @@ const CONTINENT_SEEDS: ContinentSeed[] = [
     description: 'Polar crystals gleam under aurora skies where frost rhinos and nova birds soar.',
     difficultyLabel: 'Legendary',
     difficulty: 'legendary',
-    mapBase: '/src/assets/images/maps_quad_ice_tundra_1797551919259.jpg',
+    mapBase: '/src/assets/images/maps_grid_ice_stone_1797588575761.jpg',
     mapFilter: 'saturate(1.14) brightness(0.98) contrast(1.05)',
     mapTint: 'radial-gradient(circle at 50% 44%, rgba(125, 211, 252, 0.14), rgba(12, 24, 52, 0.28))',
     seaTopColor: '#5680b5',
@@ -834,7 +834,7 @@ const CONTINENT_SEEDS: ContinentSeed[] = [
     description: 'Submarine brass tunnels cut deep beneath the sea alongside mechanical krakens.',
     difficultyLabel: 'Legendary',
     difficulty: 'legendary',
-    mapBase: '/src/assets/images/maps_quad_seas_depths_1797551920317.jpg',
+    mapBase: '/src/assets/images/maps_grid_seas_depths_1797588576896.jpg',
     mapFilter: 'saturate(1.14) brightness(0.95) contrast(1.06)',
     mapTint: 'radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.14), rgba(8, 22, 42, 0.34))',
     seaTopColor: '#2f6a85',
@@ -890,9 +890,9 @@ const CONTINENT_SEEDS: ContinentSeed[] = [
     description: 'Gleaming gold monuments blaze under bright twin suns watched by royal khepri scarabs.',
     difficultyLabel: 'Legendary',
     difficulty: 'legendary',
-    mapBase: '/src/assets/images/continent_sunstone_desert_1797517706229.jpg',
-    mapFilter: 'sepia(0.16) saturate(1.38) brightness(1.10) contrast(1.06)',
-    mapTint: 'radial-gradient(circle at 50% 45%, rgba(254, 240, 138, 0.24), rgba(62, 34, 8, 0.22))',
+    mapBase: '/src/assets/images/maps_grid_desert_dunes_1797588579526.jpg',
+    mapFilter: 'saturate(1.16) brightness(0.98) contrast(1.05)',
+    mapTint: 'radial-gradient(circle at 50% 45%, rgba(254, 240, 138, 0.16), rgba(42, 24, 6, 0.24))',
     seaTopColor: '#9e8d62',
     seaBottomColor: '#5c4d2e',
     landLightColor: '#fff0c2',
@@ -918,9 +918,9 @@ const CONTINENT_SEEDS: ContinentSeed[] = [
     description: 'Sunbeams pierce emerald spore canopies across sunlit moss villages.',
     difficultyLabel: 'Legendary',
     difficulty: 'legendary',
-    mapBase: '/src/assets/images/map_bioluminescent_grotto_1797521046309.jpg',
-    mapFilter: 'hue-rotate(-28deg) saturate(1.26) brightness(1.08) contrast(1.04)',
-    mapTint: 'radial-gradient(circle at 50% 44%, rgba(110, 231, 183, 0.20), rgba(16, 44, 28, 0.22))',
+    mapBase: '/src/assets/images/maps_grid_forest_wilds_1797588577249.jpg',
+    mapFilter: 'saturate(1.15) brightness(0.97) contrast(1.04)',
+    mapTint: 'radial-gradient(circle at 50% 44%, rgba(110, 231, 183, 0.14), rgba(14, 34, 22, 0.24))',
     seaTopColor: '#4f967f',
     seaBottomColor: '#255444',
     landLightColor: '#dff5dc',
@@ -946,7 +946,7 @@ const CONTINENT_SEEDS: ContinentSeed[] = [
     description: 'Armored oni warlords and steel shoguns guard grand mountain fortresses.',
     difficultyLabel: 'Legendary',
     difficulty: 'legendary',
-    mapBase: '/src/assets/images/maps_grid_shadow_realm_1797551922915.jpg',
+    mapBase: '/src/assets/images/maps_grid_shadow_cosmos_1797588595447.jpg',
     mapFilter: 'saturate(1.16) brightness(0.95) contrast(1.06)',
     mapTint: 'radial-gradient(circle at 50% 48%, rgba(244, 63, 94, 0.14), rgba(28, 10, 18, 0.30))',
     seaTopColor: '#694959',
@@ -971,12 +971,12 @@ const CONTINENT_SEEDS: ContinentSeed[] = [
     order: 43,
     name: 'Angler Trench Horizon',
     subtitle: 'Glowing Abyssal Currents & Pearl Spires',
-    description: 'Ride luminous currents guarded by bioluminescent angler dragons and sea serpents.',
+    description: 'Deep abyssal night settles over mirrored coral reefs patrolled by sea dragons.',
     difficultyLabel: 'Legendary',
     difficulty: 'legendary',
-    mapBase: '/src/assets/images/maps_quad_seas_depths_1797551920317.jpg',
-    mapFilter: 'saturate(1.16) brightness(0.94) contrast(1.08)',
-    mapTint: 'radial-gradient(circle at 50% 48%, rgba(34, 211, 238, 0.14), rgba(6, 18, 42, 0.36))',
+    mapBase: '/src/assets/images/maps_grid_seas_depths_1797588576896.jpg',
+    mapFilter: 'hue-rotate(16deg) saturate(1.26) brightness(0.64) contrast(1.22)',
+    mapTint: 'radial-gradient(circle at 50% 48%, rgba(56, 189, 248, 0.16), rgba(4, 12, 34, 0.60))',
     seaTopColor: '#255c85',
     seaBottomColor: '#0e2542',
     landLightColor: '#cfeafa',
@@ -1002,7 +1002,7 @@ const CONTINENT_SEEDS: ContinentSeed[] = [
     description: 'Winged cosmic sphinxes test grand vocabulary inside floating nebula domes.',
     difficultyLabel: 'Legendary',
     difficulty: 'legendary',
-    mapBase: '/src/assets/images/maps_grid_sky_mythic_1797551923170.jpg',
+    mapBase: '/src/assets/images/maps_grid_sky_mythic_1797588580841.jpg',
     mapFilter: 'saturate(1.16) brightness(0.96) contrast(1.06)',
     mapTint: 'radial-gradient(circle at 50% 48%, rgba(167, 139, 250, 0.14), rgba(10, 8, 36, 0.30))',
     seaTopColor: '#453e78',
@@ -1030,7 +1030,7 @@ const CONTINENT_SEEDS: ContinentSeed[] = [
     description: 'Armored frost rhinos and woolly mastodons thunder across dark volcanic ice.',
     difficultyLabel: 'Legendary',
     difficulty: 'legendary',
-    mapBase: '/src/assets/images/maps_quad_ice_tundra_1797551919259.jpg',
+    mapBase: '/src/assets/images/maps_grid_ice_stone_1797588575761.jpg',
     mapFilter: 'saturate(1.08) brightness(0.94) contrast(1.08)',
     mapTint: 'radial-gradient(circle at 50% 48%, rgba(148, 163, 184, 0.14), rgba(12, 18, 32, 0.34))',
     seaTopColor: '#4e637a',
@@ -1058,7 +1058,7 @@ const CONTINENT_SEEDS: ContinentSeed[] = [
     description: 'Radiant solar phoenixes and celestial firebirds soar above jeweled sky vaults.',
     difficultyLabel: 'Legendary',
     difficulty: 'legendary',
-    mapBase: '/src/assets/images/maps_grid_sky_mythic_1797551923170.jpg',
+    mapBase: '/src/assets/images/maps_grid_sky_mythic_1797588580841.jpg',
     mapFilter: 'saturate(1.18) brightness(0.98) contrast(1.04)',
     mapTint: 'radial-gradient(circle at 50% 46%, rgba(251, 191, 36, 0.14), rgba(34, 14, 24, 0.24))',
     seaTopColor: '#7d5b7a',
@@ -1086,7 +1086,7 @@ const CONTINENT_SEEDS: ContinentSeed[] = [
     description: 'Ancient monolith rings orbit crimson eclipses guarded by dread reapers and sphinxes.',
     difficultyLabel: 'Legendary',
     difficulty: 'legendary',
-    mapBase: '/src/assets/images/maps_grid_shadow_realm_1797551922915.jpg',
+    mapBase: '/src/assets/images/maps_grid_shadow_cosmos_1797588595447.jpg',
     mapFilter: 'saturate(1.16) brightness(0.94) contrast(1.08)',
     mapTint: 'radial-gradient(circle at 50% 48%, rgba(244, 63, 94, 0.14), rgba(14, 8, 28, 0.34))',
     seaTopColor: '#543c69',
@@ -1114,7 +1114,7 @@ const CONTINENT_SEEDS: ContinentSeed[] = [
     description: 'Gilded nautilus automata sail across starlight waters beside steam leviathans.',
     difficultyLabel: 'Legendary',
     difficulty: 'legendary',
-    mapBase: '/src/assets/images/maps_quad_seas_depths_1797551920317.jpg',
+    mapBase: '/src/assets/images/maps_grid_seas_depths_1797588576896.jpg',
     mapFilter: 'saturate(1.16) brightness(0.96)',
     mapTint: 'radial-gradient(circle at 50% 48%, rgba(250, 204, 21, 0.12), rgba(10, 28, 48, 0.28))',
     seaTopColor: '#4a85a1',
@@ -1170,7 +1170,7 @@ const CONTINENT_SEEDS: ContinentSeed[] = [
     description: 'The sunlit Sovereign Citadel crowned in golden dawn light atop all fifty continents!',
     difficultyLabel: 'Grandmaster',
     difficulty: 'legendary',
-    mapBase: '/src/assets/images/maps_grid_sky_mythic_1797551923170.jpg',
+    mapBase: '/src/assets/images/maps_grid_sky_mythic_1797588580841.jpg',
     mapFilter: 'sepia(0.18) saturate(1.32) brightness(1.12) contrast(1.06)',
     mapTint: 'radial-gradient(circle at 50% 46%, rgba(254, 240, 138, 0.24), rgba(28, 18, 52, 0.26))',
     seaTopColor: '#6b5b9e',
@@ -1208,10 +1208,6 @@ export const EXTRA_CONTINENTS: ContinentConfig[] = CONTINENT_SEEDS.map((s) => ({
   coastPath:
     'M 75 260 C 90 128 212 66 368 72 C 512 78 640 52 790 84 C 918 112 942 244 908 366 C 872 478 724 494 570 466 C 418 438 270 488 158 434 C 76 394 64 330 75 260 Z',
 }));
-
-export const EXTRA_CONTINENT_MAP_IMAGES: Record<string, string> = Object.fromEntries(
-  CONTINENT_SEEDS.map((s) => [s.id, s.mapBase])
-);
 
 export const EXTRA_CONTINENT_ATMOSPHERE: Record<string, { filter: string; tint: string }> =
   Object.fromEntries(
@@ -1252,42 +1248,44 @@ export interface ContinentMapVisualSpec {
   storyChapter?: { mode: 'light' | 'dark'; label: string };
 }
 
-const SHEET_WILDS_FOREST = '/src/assets/images/maps_quad_wilds_forest_1797551916994.jpg';
-const SHEET_ICE_TUNDRA = '/src/assets/images/maps_quad_ice_tundra_1797551919259.jpg';
-const SHEET_DESERT_DUNES = '/src/assets/images/maps_quad_desert_dunes_1797551919967.jpg';
-const SHEET_SEAS_DEPTHS = '/src/assets/images/maps_quad_seas_depths_1797551920317.jpg';
-const SHEET_SKY_MYTHIC = '/src/assets/images/maps_grid_sky_mythic_1797551923170.jpg';
-const SHEET_SHADOW_REALM = '/src/assets/images/maps_grid_shadow_realm_1797551922915.jpg';
+const SHEET_FOREST_WILDS = '/src/assets/images/maps_grid_forest_wilds_1797588577249.jpg';
+const SHEET_ICE_STONE = '/src/assets/images/maps_grid_ice_stone_1797588575761.jpg';
+const SHEET_DESERT_DUNES = '/src/assets/images/maps_grid_desert_dunes_1797588579526.jpg';
+const SHEET_SEAS_DEPTHS = '/src/assets/images/maps_grid_seas_depths_1797588576896.jpg';
+const SHEET_SKY_MYTHIC = '/src/assets/images/maps_grid_sky_mythic_1797588580841.jpg';
+const SHEET_SHADOW_COSMOS = '/src/assets/images/maps_grid_shadow_cosmos_1797588595447.jpg';
 
 export const CONTINENT_MAP_VISUAL_SPECS: Record<string, ContinentMapVisualSpec> = {
-  // Continents 1–11: 11 distinct full standalone illustrations
+  // C1–C20: 18 completely unique paintings + 2 Light/Dark Story Mirrors
   verdant_wilds: {
     src: '/src/assets/images/world_continent_map_1797516245148.jpg',
     zoom: 1.03,
   },
   amber_lowlands: {
-    src: '/src/assets/images/continent_amber_marsh_1797517706837.jpg',
-    zoom: 1.04,
+    src: SHEET_FOREST_WILDS,
+    crop: { cols: 3, rows: 2, col: 1, row: 0, bleed: 1.08 },
   },
   sunstone_wastes: {
-    src: '/src/assets/images/continent_sunstone_desert_1797517706229.jpg',
-    zoom: 1.04,
+    src: SHEET_DESERT_DUNES,
+    crop: { cols: 3, rows: 2, col: 0, row: 0, bleed: 1.08 },
   },
   coral_archipelago: {
-    src: '/src/assets/images/continent_coral_isles_1797517706164.jpg',
-    zoom: 1.04,
+    src: SHEET_SEAS_DEPTHS,
+    crop: { cols: 3, rows: 2, col: 0, row: 0, bleed: 1.08 },
+    storyChapter: { mode: 'light', label: 'Light Chapter · Sunlit Coral Lagoon' },
   },
   frostfang_reaches: {
-    src: '/src/assets/images/continent_frostfang_fjords_1797517707707.jpg',
-    zoom: 1.04,
+    src: SHEET_ICE_STONE,
+    crop: { cols: 3, rows: 2, col: 0, row: 0, bleed: 1.08 },
+    storyChapter: { mode: 'dark', label: 'Winter Dusk · Frostfang Fjords' },
   },
   obsidian_dominion: {
-    src: '/src/assets/images/continent_obsidian_crags_1797517707505.jpg',
-    zoom: 1.04,
+    src: SHEET_ICE_STONE,
+    crop: { cols: 3, rows: 2, col: 1, row: 1, bleed: 1.08 },
   },
   stormcrown_skies: {
-    src: '/src/assets/images/continent_sky_islands_1797517708923.jpg',
-    zoom: 1.04,
+    src: SHEET_SKY_MYTHIC,
+    crop: { cols: 3, rows: 2, col: 0, row: 0, bleed: 1.08 },
   },
   infernal_caldera: {
     src: '/src/assets/images/map_caldera_ring_1797521044492.jpg',
@@ -1314,50 +1312,39 @@ export const CONTINENT_MAP_VISUAL_SPECS: Record<string, ContinentMapVisualSpec> 
     panY: 2,
     storyChapter: { mode: 'light', label: 'Sunlit Era · Golden Brasslands' },
   },
-  // C12: Unique panel — Jade bamboo mountain waterfalls & pagodas
   jade_peaks: {
-    src: SHEET_WILDS_FOREST,
-    crop: { cols: 2, rows: 2, col: 1, row: 0, bleed: 1.08 },
+    src: SHEET_SEAS_DEPTHS,
+    crop: { cols: 3, rows: 2, col: 1, row: 1, bleed: 1.08 },
   },
-  // C13: Dark Abyss Story Twin of Coral Isles
   abyssal_trench: {
-    src: '/src/assets/images/continent_coral_isles_1797517706164.jpg',
-    flipX: true,
-    zoom: 1.22,
-    clipId: 'twin-continents-clip',
-    storyChapter: { mode: 'dark', label: 'Dark Chapter · Sunken Abyss' },
+    src: SHEET_SEAS_DEPTHS,
+    crop: { cols: 3, rows: 2, col: 1, row: 0, bleed: 1.08 },
   },
-  // C14: Standalone Prism Caverns
   prism_caverns: {
     src: '/src/assets/images/map_amethyst_prism_1797521045022.jpg',
     zoom: 1.20,
     panY: 4,
     storyChapter: { mode: 'dark', label: 'Twilight Cavern · Deep Prism' },
   },
-  // C15: Unique panel — Obsidian glass desert & twilight ruins
   ashen_steppes: {
     src: SHEET_DESERT_DUNES,
-    crop: { cols: 2, rows: 2, col: 1, row: 1, bleed: 1.08 },
+    crop: { cols: 3, rows: 2, col: 1, row: 1, bleed: 1.08 },
   },
-  // C16: Unique panel — Lush green botanical garden sky-islands
   emerald_sky_isles: {
     src: SHEET_SKY_MYTHIC,
-    crop: { cols: 3, rows: 2, col: 1, row: 0, bleed: 1.08 },
+    crop: { cols: 3, rows: 2, col: 2, row: 0, bleed: 1.08 },
   },
-  // C17: Light Dawn Story Twin of Frostfang Reaches
   aurora_glacier: {
-    src: '/src/assets/images/continent_frostfang_fjords_1797517707707.jpg',
+    src: SHEET_ICE_STONE,
+    crop: { cols: 3, rows: 2, col: 0, row: 0, bleed: 1.12 },
     flipX: true,
-    zoom: 1.22,
     clipId: 'fjord-peninsula-clip',
     storyChapter: { mode: 'light', label: 'Light Chapter · Polar Dawn' },
   },
-  // C18: Unique panel — Golden sandstone pyramid kingdom & river delta
   golden_pharaoh_reach: {
     src: SHEET_DESERT_DUNES,
-    crop: { cols: 2, rows: 2, col: 0, row: 1, bleed: 1.08 },
+    crop: { cols: 3, rows: 2, col: 0, row: 1, bleed: 1.08 },
   },
-  // C19: Dark Eclipse Story Twin of Celestial Expanse
   voidstar_horizon: {
     src: '/src/assets/images/map_celestial_constellation_1797521044798.jpg',
     flipX: true,
@@ -1365,35 +1352,36 @@ export const CONTINENT_MAP_VISUAL_SPECS: Record<string, ContinentMapVisualSpec> 
     clipId: 'crescent-bay-clip',
     storyChapter: { mode: 'dark', label: 'Dark Chapter · Voidstar Eclipse' },
   },
-  // C20: Unique panel — Grand white-marble and gold library citadel
   eternal_lexicon_zenith: {
     src: SHEET_SKY_MYTHIC,
     crop: { cols: 3, rows: 2, col: 2, row: 1, bleed: 1.08 },
     storyChapter: { mode: 'dark', label: 'Starry Cosmos · Midnight Citadel' },
   },
-  // C21–C50
+
+  // C21–C50: 25 additional unique paintings + 5 Light/Dark Story Mirrors
   silvermoon_glade: {
-    src: SHEET_WILDS_FOREST,
-    crop: { cols: 2, rows: 2, col: 0, row: 0, bleed: 1.08 },
+    src: SHEET_FOREST_WILDS,
+    crop: { cols: 3, rows: 2, col: 2, row: 0, bleed: 1.08 },
   },
   cobalt_fjord_isles: {
-    src: SHEET_ICE_TUNDRA,
-    crop: { cols: 2, rows: 2, col: 0, row: 0, bleed: 1.08 },
+    src: SHEET_ICE_STONE,
+    crop: { cols: 3, rows: 2, col: 2, row: 1, bleed: 1.08 },
   },
   crimson_mesas: {
     src: SHEET_DESERT_DUNES,
-    crop: { cols: 2, rows: 2, col: 0, row: 0, bleed: 1.08 },
+    crop: { cols: 3, rows: 2, col: 1, row: 0, bleed: 1.08 },
   },
   saffron_bazaar_dunes: {
     src: SHEET_DESERT_DUNES,
-    crop: { cols: 2, rows: 2, col: 1, row: 0, bleed: 1.08 },
+    crop: { cols: 3, rows: 2, col: 2, row: 0, bleed: 1.08 },
   },
   obsidian_foundry: {
-    src: SHEET_SHADOW_REALM,
-    crop: { cols: 3, rows: 2, col: 1, row: 1, bleed: 1.08 },
+    src: SHEET_SHADOW_COSMOS,
+    crop: { cols: 3, rows: 2, col: 1, row: 1, bleed: 1.14 },
+    panY: 3,
   },
   bioluminescent_grotto: {
-    src: SHEET_SHADOW_REALM,
+    src: SHEET_FOREST_WILDS,
     crop: { cols: 3, rows: 2, col: 2, row: 1, bleed: 1.08 },
   },
   samurai_blossom_isle: {
@@ -1403,27 +1391,28 @@ export const CONTINENT_MAP_VISUAL_SPECS: Record<string, ContinentMapVisualSpec> 
   },
   skyship_harbor: {
     src: SHEET_SKY_MYTHIC,
-    crop: { cols: 3, rows: 2, col: 2, row: 0, bleed: 1.08 },
+    crop: { cols: 3, rows: 2, col: 0, row: 1, bleed: 1.08 },
   },
   glacial_mammoth_tundra: {
-    src: SHEET_ICE_TUNDRA,
-    crop: { cols: 2, rows: 2, col: 1, row: 0, bleed: 1.08 },
+    src: SHEET_ICE_STONE,
+    crop: { cols: 3, rows: 2, col: 1, row: 0, bleed: 1.08 },
   },
   naga_pearl_sanctum: {
     src: SHEET_SEAS_DEPTHS,
-    crop: { cols: 2, rows: 2, col: 0, row: 0, bleed: 1.08 },
+    crop: { cols: 3, rows: 2, col: 2, row: 1, bleed: 1.08 },
   },
   emerald_scarab_basin: {
-    src: SHEET_WILDS_FOREST,
-    crop: { cols: 2, rows: 2, col: 1, row: 1, bleed: 1.08 },
+    src: SHEET_FOREST_WILDS,
+    crop: { cols: 3, rows: 2, col: 1, row: 1, bleed: 1.08 },
   },
   shadow_panther_wilds: {
-    src: SHEET_SHADOW_REALM,
-    crop: { cols: 3, rows: 2, col: 1, row: 0, bleed: 1.08 },
+    src: SHEET_SHADOW_COSMOS,
+    crop: { cols: 3, rows: 2, col: 1, row: 0, bleed: 1.14 },
+    panY: 3,
   },
   storm_thunder_peaks: {
     src: SHEET_SKY_MYTHIC,
-    crop: { cols: 3, rows: 2, col: 0, row: 0, bleed: 1.08 },
+    crop: { cols: 3, rows: 2, col: 1, row: 0, bleed: 1.08 },
   },
   clockwork_arachnid_spire: {
     src: '/src/assets/images/map_clockwork_brasslands_1797521046568.jpg',
@@ -1434,20 +1423,21 @@ export const CONTINENT_MAP_VISUAL_SPECS: Record<string, ContinentMapVisualSpec> 
     storyChapter: { mode: 'dark', label: 'Dark Chapter · Shadowforge Night' },
   },
   phoenix_sun_caldera: {
-    src: SHEET_WILDS_FOREST,
-    crop: { cols: 2, rows: 2, col: 0, row: 1, bleed: 1.08 },
+    src: SHEET_FOREST_WILDS,
+    crop: { cols: 3, rows: 2, col: 0, row: 1, bleed: 1.08 },
   },
   spectral_lantern_moor: {
-    src: SHEET_SHADOW_REALM,
-    crop: { cols: 3, rows: 2, col: 0, row: 0, bleed: 1.08 },
+    src: SHEET_SHADOW_COSMOS,
+    crop: { cols: 3, rows: 2, col: 0, row: 0, bleed: 1.12 },
+    panY: 2,
   },
   diamond_tundra_crown: {
-    src: SHEET_ICE_TUNDRA,
-    crop: { cols: 2, rows: 2, col: 0, row: 1, bleed: 1.08 },
+    src: SHEET_ICE_STONE,
+    crop: { cols: 3, rows: 2, col: 2, row: 0, bleed: 1.08 },
   },
   steam_kraken_depths: {
     src: SHEET_SEAS_DEPTHS,
-    crop: { cols: 2, rows: 2, col: 0, row: 1, bleed: 1.08 },
+    crop: { cols: 3, rows: 2, col: 2, row: 0, bleed: 1.08 },
   },
   amethyst_geode_kingdom: {
     src: '/src/assets/images/map_amethyst_prism_1797521045022.jpg',
@@ -1458,47 +1448,48 @@ export const CONTINENT_MAP_VISUAL_SPECS: Record<string, ContinentMapVisualSpec> 
     storyChapter: { mode: 'light', label: 'Light Chapter · Radiant Quartz Dawn' },
   },
   solar_khepri_horizon: {
-    src: '/src/assets/images/continent_sunstone_desert_1797517706229.jpg',
-    flipX: true,
-    zoom: 1.20,
-    clipId: 'twin-continents-clip',
+    src: SHEET_DESERT_DUNES,
+    crop: { cols: 3, rows: 2, col: 2, row: 1, bleed: 1.08 },
     storyChapter: { mode: 'light', label: 'Light Chapter · Twin-Sun High Noon' },
   },
   verdant_spore_canopy: {
-    src: '/src/assets/images/map_bioluminescent_grotto_1797521046309.jpg',
-    flipX: true,
-    zoom: 1.20,
-    panY: 2,
-    clipId: 'archipelago-chain-clip',
+    src: SHEET_FOREST_WILDS,
+    crop: { cols: 3, rows: 2, col: 0, row: 0, bleed: 1.08 },
     storyChapter: { mode: 'light', label: 'Light Chapter · Emerald Canopy Dawn' },
   },
   crimson_oni_fortress: {
-    src: SHEET_SHADOW_REALM,
-    crop: { cols: 3, rows: 2, col: 2, row: 0, bleed: 1.08 },
+    src: SHEET_SHADOW_COSMOS,
+    crop: { cols: 3, rows: 2, col: 2, row: 0, bleed: 1.14 },
+    panY: 3,
   },
   sapphire_leviathan_sea: {
     src: SHEET_SEAS_DEPTHS,
-    crop: { cols: 2, rows: 2, col: 1, row: 0, bleed: 1.08 },
+    crop: { cols: 3, rows: 2, col: 0, row: 0, bleed: 1.12 },
+    flipX: true,
+    clipId: 'archipelago-chain-clip',
+    storyChapter: { mode: 'dark', label: 'Dark Chapter · Midnight Leviathan Abyss' },
   },
   void_sphinx_observatory: {
-    src: SHEET_SKY_MYTHIC,
-    crop: { cols: 3, rows: 2, col: 1, row: 1, bleed: 1.08 },
+    src: SHEET_SHADOW_COSMOS,
+    crop: { cols: 3, rows: 2, col: 2, row: 1, bleed: 1.14 },
+    panY: 3,
   },
   titan_horn_glacier: {
-    src: SHEET_ICE_TUNDRA,
-    crop: { cols: 2, rows: 2, col: 1, row: 1, bleed: 1.08 },
+    src: SHEET_ICE_STONE,
+    crop: { cols: 3, rows: 2, col: 0, row: 1, bleed: 1.08 },
   },
   astral_firebird_sanctum: {
     src: SHEET_SKY_MYTHIC,
-    crop: { cols: 3, rows: 2, col: 0, row: 1, bleed: 1.08 },
+    crop: { cols: 3, rows: 2, col: 1, row: 1, bleed: 1.08 },
   },
   eclipse_monolith_rift: {
-    src: SHEET_SHADOW_REALM,
-    crop: { cols: 3, rows: 2, col: 0, row: 1, bleed: 1.08 },
+    src: SHEET_SHADOW_COSMOS,
+    crop: { cols: 3, rows: 2, col: 0, row: 1, bleed: 1.14 },
+    panY: 3,
   },
   celestial_nautilus_sea: {
     src: SHEET_SEAS_DEPTHS,
-    crop: { cols: 2, rows: 2, col: 1, row: 1, bleed: 1.08 },
+    crop: { cols: 3, rows: 2, col: 0, row: 1, bleed: 1.08 },
   },
   omega_dragon_dominion: {
     src: '/src/assets/images/map_caldera_ring_1797521044492.jpg',
@@ -1509,12 +1500,16 @@ export const CONTINENT_MAP_VISUAL_SPECS: Record<string, ContinentMapVisualSpec> 
   },
   grand_infinity_lexicon: {
     src: SHEET_SKY_MYTHIC,
-    crop: { cols: 3, rows: 2, col: 2, row: 1, bleed: 1.08 },
+    crop: { cols: 3, rows: 2, col: 2, row: 1, bleed: 1.12 },
     flipX: true,
     clipId: 'celestial-constellation-clip',
     storyChapter: { mode: 'light', label: 'Light Chapter · Sovereign Golden Dawn' },
   },
 };
+
+export const EXTRA_CONTINENT_MAP_IMAGES: Record<string, string> = Object.fromEntries(
+  CONTINENT_SEEDS.map((s) => [s.id, CONTINENT_MAP_VISUAL_SPECS[s.id]?.src ?? s.mapBase])
+);
 
 export const CONTINENT_MAP_LAYOUT_PRESETS: Record<string, ContinentMapViewportPreset> =
   Object.fromEntries(

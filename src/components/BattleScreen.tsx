@@ -292,13 +292,13 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
       />
 
       {/* Top Battle HUD */}
-      <header className="relative z-10 flex items-center justify-between gap-2 sm:gap-4 px-3 sm:px-8 pt-3 sm:pt-4 pb-2">
-        <div className="min-w-0 rpg-hud-plate rounded-xl px-3.5 sm:px-4 py-2">
-          <div className="text-xs font-semibold text-amber-300 truncate">
+      <header className="relative z-10 flex items-center justify-between gap-2 sm:gap-4 px-2.5 sm:px-8 pt-2 sm:pt-4 pb-1">
+        <div className="min-w-0 rpg-hud-plate rounded-xl px-3 sm:px-4 py-1.5 sm:py-2">
+          <div className="text-[11px] sm:text-xs font-semibold text-amber-300 truncate">
             {dungeon.name} · {battle.encounterIndex + 1}/{battle.totalEncounters}
             {battle.challengeTier !== 'normal' && ` · ${CHALLENGE_TIERS[battle.challengeTier].label}`}
           </div>
-          <div className="text-[11px] sm:text-xs text-slate-300 font-mono-num whitespace-nowrap">
+          <div className="text-[10px] sm:text-xs text-slate-300 font-mono-num whitespace-nowrap">
             Solved {battle.wordsCorrect} ·{' '}
             {battle.wordsSolved > 0
               ? `${Math.round((battle.wordsCorrect / battle.wordsSolved) * 100)}%`
@@ -307,8 +307,8 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
         </div>
 
         <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-          <div className="inline-flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-xl rpg-hud-plate">
-            <ItemIllustration iconId="gold" className="w-5 h-5" />
+          <div className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl rpg-hud-plate">
+            <ItemIllustration iconId="gold" className="w-4 h-4 sm:w-5 sm:h-5" />
             <span className="font-mono-num text-xs sm:text-sm font-bold text-amber-300">{save.gold}</span>
           </div>
 
@@ -320,7 +320,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
               onToggleBattleSpeed();
             }}
             aria-label={`Battle speed ${battleSpeed}x [S]`}
-            className={`inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-xs font-mono-num font-bold cursor-pointer transition-colors min-h-[40px] ${
+            className={`inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-xs font-mono-num font-bold cursor-pointer transition-colors min-h-[38px] sm:min-h-[40px] ${
               battleSpeed === 2 ? 'rpg-btn-gold' : 'rpg-btn-iron'
             }`}
           >
@@ -336,7 +336,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
               onToggleMute();
             }}
             aria-label={muted ? 'Unmute audio [M]' : 'Mute audio [M]'}
-            className="p-2.5 rounded-xl rpg-btn-iron cursor-pointer min-h-[40px] min-w-[40px] flex items-center justify-center"
+            className="p-2 sm:p-2.5 rounded-xl rpg-btn-iron cursor-pointer min-h-[38px] min-w-[38px] sm:min-h-[40px] sm:min-w-[40px] flex items-center justify-center"
           >
             {muted ? <VolumeX className="w-4 h-4 text-rose-400" /> : <Volume2 className="w-4 h-4 text-amber-300" />}
           </button>
@@ -349,84 +349,27 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
               setPaused(true);
             }}
             aria-label="Pause battle [P]"
-            className="p-2.5 rounded-xl rpg-btn-iron cursor-pointer min-h-[40px] min-w-[40px] flex items-center justify-center"
+            className="p-2 sm:p-2.5 rounded-xl rpg-btn-iron cursor-pointer min-h-[38px] min-w-[38px] sm:min-h-[40px] sm:min-w-[40px] flex items-center justify-center"
           >
             <Pause className="w-4 h-4" />
           </button>
         </div>
       </header>
 
-      {/* Battlefield Stage: Monster (Top) & Party (Bottom) */}
+      {/* Battlefield Stage: Unobstructed Monster (Top) & Party (Bottom) */}
       <section
-        className="relative z-10 flex-1 max-w-5xl w-full mx-auto px-4 flex flex-col justify-between py-2 sm:py-4"
+        className="relative z-10 flex-1 max-w-5xl w-full mx-auto px-3 sm:px-4 flex flex-col justify-evenly sm:justify-between pt-1 pb-2 sm:py-4"
         aria-label="Battlefield"
       >
-        {/* Monster Zone */}
-        <div className="flex flex-col items-center">
-          <div
-            className={`w-full max-w-sm rounded-xl px-4 py-2.5 mb-2 ${
-              battle.monster.isBoss ? 'rpg-hud-plate-boss' : 'rpg-hud-plate'
-            }`}
-          >
-            <div className="flex items-center justify-between gap-2 mb-1.5">
-              <span className="font-display font-bold text-base sm:text-lg text-[#fdf7e7]">
-                {battle.monster.name}
-                {battle.monster.isBoss && (
-                  <span className="ml-2 text-xs font-sans font-bold uppercase tracking-wider text-amber-300">
-                    Boss
-                  </span>
-                )}
-              </span>
-              <span className="font-mono-num text-xs sm:text-sm font-bold text-rose-200">
-                HP {battle.monster.currentHp} / {battle.monster.maxHp}
-              </span>
-            </div>
-
-            {/* Monster HP bar with recessed bronze trough & trailing hit flash */}
-            <div className="relative h-3.5 w-full rounded-full rpg-gauge-trough overflow-hidden mb-2">
-              <div
-                className="absolute inset-y-0 left-0 bg-amber-300/70 transition-all duration-500"
-                style={{ width: `${monsterHpPct}%` }}
-              />
-              <div
-                className="absolute inset-y-0 left-0 bg-gradient-to-b from-rose-400 via-rose-500 to-rose-700 transition-all duration-200"
-                style={{ width: `${monsterHpPct}%` }}
-              />
-            </div>
-
-            {/* Monster Attack Countdown Telegraph */}
-            <div className="flex items-center justify-between text-[11px] mb-1">
-              <span className={timerUrgent ? 'text-amber-300 font-bold' : 'text-slate-300'}>
-                {timerUrgent ? 'Monster Attacking Soon!' : 'Next Monster Attack'}
-              </span>
-              <span className="font-mono-num text-slate-300">
-                {Math.max(
-                  0,
-                  (battle.monster.attackIntervalMs - battle.monster.elapsedTimerMs) / 1000 / battleSpeed
-                ).toFixed(1)}
-                s
-              </span>
-            </div>
-            <div className="h-2 w-full rounded-full rpg-gauge-trough overflow-hidden">
-              <div
-                className={`h-full transition-all duration-100 ${
-                  timerUrgent
-                    ? 'bg-gradient-to-r from-amber-500 to-yellow-300'
-                    : 'bg-gradient-to-r from-sky-600 to-sky-400'
-                }`}
-                style={{ width: `${timerPct}%` }}
-              />
-            </div>
-          </div>
-
-          {/* Monster Sprite + Floating Damage */}
+        {/* Monster Zone (Clear top view without UI overlay) */}
+        <div className="flex flex-col items-center justify-center pt-1 sm:pt-3">
           <div className="relative flex items-center justify-center">
             {floatingTexts
               .filter((f) => f.target === 'monster')
               .map((f) => (
                 <div
                   key={f.id}
-                  className="absolute -top-2 left-1/2 z-20 font-mono-num text-2xl sm:text-3xl font-extrabold text-amber-300 drop-shadow-[0_3px_6px_rgba(0,0,0,0.9)] animate-float-damage pointer-events-none"
+                  className="absolute -top-2 left-1/2 z-20 font-mono-num text-xl sm:text-3xl font-extrabold text-amber-300 drop-shadow-[0_3px_6px_rgba(0,0,0,0.9)] animate-float-damage pointer-events-none"
                 >
                   {f.text}
                 </div>
@@ -434,25 +377,25 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
 
             {monsterHit && (
               <div
-                className="absolute inset-0 w-36 h-36 m-auto z-20 animate-slash-burst pointer-events-none flex items-center justify-center"
+                className="absolute inset-0 w-24 h-24 sm:w-36 sm:h-36 m-auto z-20 animate-slash-burst pointer-events-none flex items-center justify-center"
                 aria-hidden="true"
               >
                 <div
-                  className="absolute w-32 h-1.5 rounded-full -rotate-45 shadow-[0_0_16px_rgba(253,224,71,0.95)]"
+                  className="absolute w-24 sm:w-32 h-1.5 rounded-full -rotate-45 shadow-[0_0_16px_rgba(253,224,71,0.95)]"
                   style={{
                     background:
                       'linear-gradient(90deg, transparent 0%, #fef08a 35%, #ffffff 50%, #fbbf24 65%, transparent 100%)',
                   }}
                 />
                 <div
-                  className="absolute w-28 h-1 rounded-full -rotate-45 translate-x-2 translate-y-2 shadow-[0_0_12px_rgba(249,115,22,0.85)]"
+                  className="absolute w-20 sm:w-28 h-1 rounded-full -rotate-45 translate-x-2 translate-y-2 shadow-[0_0_12px_rgba(249,115,22,0.85)]"
                   style={{
                     background:
                       'linear-gradient(90deg, transparent 0%, #fdba74 45%, #fef9c3 60%, transparent 100%)',
                   }}
                 />
                 <div
-                  className="w-16 h-16 rounded-full"
+                  className="w-12 h-12 sm:w-16 sm:h-16 rounded-full"
                   style={{
                     background:
                       'radial-gradient(circle, rgba(254,240,138,0.55) 0%, rgba(245,158,11,0.22) 55%, transparent 75%)',
@@ -474,14 +417,14 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
             >
               <MonsterIllustration
                 visualId={battle.monster.visualId}
-                className="w-36 h-36 sm:w-44 sm:h-44 drop-shadow-[0_12px_18px_rgba(0,0,0,0.6)]"
+                className="w-24 h-24 sm:w-44 sm:h-44 drop-shadow-[0_12px_18px_rgba(0,0,0,0.6)]"
               />
             </div>
           </div>
         </div>
 
-        {/* Party Formation Zone */}
-        <div className="grid grid-cols-3 gap-2 sm:gap-5 max-w-3xl w-full mx-auto mt-1">
+        {/* Party Formation Zone (Smaller sprites on mobile) */}
+        <div className="grid grid-cols-3 gap-1.5 sm:gap-5 max-w-3xl w-full mx-auto mt-1">
           {battle.heroes.map((hero) => {
             const hpPct = Math.max(0, Math.round((hero.currentHp / hero.maxHp) * 100));
             const isHit = hitHeroId === hero.id;
@@ -496,7 +439,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
                 {heroFloats.map((f) => (
                   <div
                     key={f.id}
-                    className={`absolute -top-4 left-1/2 z-20 font-mono-num text-xl sm:text-2xl font-extrabold drop-shadow-[0_3px_6px_rgba(0,0,0,0.9)] animate-float-damage pointer-events-none ${
+                    className={`absolute -top-3 left-1/2 z-20 font-mono-num text-base sm:text-2xl font-extrabold drop-shadow-[0_3px_6px_rgba(0,0,0,0.9)] animate-float-damage pointer-events-none ${
                       f.tone === 'heal' ? 'text-emerald-300' : 'text-rose-400'
                     }`}
                   >
@@ -518,16 +461,16 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
                   <HeroIllustration
                     heroClass={hero.heroClass}
                     incapacitated={hero.incapacitated}
-                    className="w-24 h-24 sm:w-32 sm:h-32 drop-shadow-[0_10px_14px_rgba(0,0,0,0.65)]"
+                    className="w-16 h-16 sm:w-32 sm:h-32 drop-shadow-[0_10px_14px_rgba(0,0,0,0.65)]"
                   />
                 </div>
 
                 {/* Hero Compact Health Plate */}
-                <div className="w-full rpg-hud-plate rounded-xl px-2.5 py-2 text-center">
-                  <div className="text-xs sm:text-sm font-bold text-[#fdf7e7] truncate">
+                <div className="w-full rpg-hud-plate rounded-lg sm:rounded-xl px-1.5 py-1 sm:px-2.5 sm:py-2 text-center">
+                  <div className="text-[10px] sm:text-sm font-bold text-[#fdf7e7] truncate">
                     {hero.name}
                   </div>
-                  <div className="relative h-2.5 w-full rounded-full rpg-gauge-trough overflow-hidden my-1.5">
+                  <div className="relative h-1.5 sm:h-2.5 w-full rounded-full rpg-gauge-trough overflow-hidden my-1 sm:my-1.5">
                     <div
                       className="absolute inset-y-0 left-0 bg-amber-300/65 transition-all duration-500"
                       style={{ width: `${hpPct}%` }}
@@ -543,8 +486,8 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
                       style={{ width: `${hpPct}%` }}
                     />
                   </div>
-                  <div className="font-mono-num text-[11px] sm:text-xs text-slate-200">
-                    {hero.incapacitated ? 'Resting (0 HP)' : `${hero.currentHp} / ${hero.maxHp} HP`}
+                  <div className="font-mono-num text-[10px] sm:text-xs text-slate-200">
+                    {hero.incapacitated ? '0 HP' : `${hero.currentHp}/${hero.maxHp}`}
                   </div>
                 </div>
               </div>
@@ -553,15 +496,73 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
         </div>
       </section>
 
-      {/* Bottom Spelling Challenge Deck */}
+      {/* Bottom Deck: Monster HP + Attack Timer (Right above Question) & Spelling Challenge */}
       <section
-        className="relative z-20 rpg-hud-bar border-t px-4 sm:px-8 py-4 sm:py-5 shadow-[0_-10px_30px_rgba(0,0,0,0.6)]"
+        className="relative z-20 rpg-hud-bar border-t px-3 sm:px-8 pt-2.5 pb-3 sm:py-5 shadow-[0_-10px_30px_rgba(0,0,0,0.6)]"
         aria-label="Spelling Challenge"
       >
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-4xl mx-auto space-y-2.5 sm:space-y-3">
+          {/* Monster Health & Attack Timer HUD (Placed below battlefield, directly above Question) */}
+          <div
+            className={`w-full max-w-xl mx-auto rounded-xl px-3 py-2 sm:px-4 sm:py-2.5 ${
+              battle.monster.isBoss ? 'rpg-hud-plate-boss' : 'rpg-hud-plate'
+            }`}
+            aria-label="Monster Status"
+          >
+            <div className="flex items-center justify-between gap-2 mb-1">
+              <span className="font-display font-bold text-sm sm:text-base text-[#fdf7e7] truncate">
+                {battle.monster.name}
+                {battle.monster.isBoss && (
+                  <span className="ml-1.5 text-[10px] sm:text-xs font-sans font-bold uppercase tracking-wider text-amber-300">
+                    Boss
+                  </span>
+                )}
+              </span>
+              <span className="font-mono-num text-[11px] sm:text-sm font-bold text-rose-200 whitespace-nowrap shrink-0">
+                HP {battle.monster.currentHp} / {battle.monster.maxHp}
+              </span>
+            </div>
+
+            {/* Monster HP bar with recessed bronze trough & trailing hit flash */}
+            <div className="relative h-2.5 sm:h-3 w-full rounded-full rpg-gauge-trough overflow-hidden mb-1.5">
+              <div
+                className="absolute inset-y-0 left-0 bg-amber-300/70 transition-all duration-500"
+                style={{ width: `${monsterHpPct}%` }}
+              />
+              <div
+                className="absolute inset-y-0 left-0 bg-gradient-to-b from-rose-400 via-rose-500 to-rose-700 transition-all duration-200"
+                style={{ width: `${monsterHpPct}%` }}
+              />
+            </div>
+
+            {/* Monster Attack Countdown Telegraph */}
+            <div className="flex items-center justify-between gap-2 text-[10px] sm:text-[11px] mb-1">
+              <span className={timerUrgent ? 'text-amber-300 font-bold' : 'text-slate-300'}>
+                {timerUrgent ? 'Monster Attacking Soon!' : 'Next Monster Attack'}
+              </span>
+              <span className="font-mono-num text-slate-300">
+                {Math.max(
+                  0,
+                  (battle.monster.attackIntervalMs - battle.monster.elapsedTimerMs) / 1000 / battleSpeed
+                ).toFixed(1)}
+                s
+              </span>
+            </div>
+            <div className="h-1.5 sm:h-2 w-full rounded-full rpg-gauge-trough overflow-hidden">
+              <div
+                className={`h-full transition-all duration-100 ${
+                  timerUrgent
+                    ? 'bg-gradient-to-r from-amber-500 to-yellow-300'
+                    : 'bg-gradient-to-r from-sky-600 to-sky-400'
+                }`}
+                style={{ width: `${timerPct}%` }}
+              />
+            </div>
+          </div>
+
           {battle.status === 'active' && (
             <div className="flex flex-col items-center">
-              <div className="flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm text-amber-200 font-semibold mb-3">
+              <div className="flex flex-wrap items-center justify-center gap-1.5 text-[11px] sm:text-sm text-amber-200 font-semibold mb-2 sm:mb-3 text-center">
                 <span>Tap the ONE extra letter to remove it and attack!</span>
                 <span className="text-slate-400">·</span>
                 <span className="capitalize text-slate-300">{question.difficulty} word</span>
@@ -584,8 +585,8 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
                       aria-label={`Remove letter ${letter} at position ${idx + 1}`}
                       className={`${
                         isLongWord
-                          ? 'min-w-[40px] sm:min-w-[50px] min-h-[48px] sm:min-h-[58px] px-2 text-xl sm:text-2xl'
-                          : 'min-w-[46px] sm:min-w-[56px] min-h-[54px] sm:min-h-[64px] px-3 text-2xl sm:text-3xl'
+                          ? 'min-w-[38px] sm:min-w-[50px] min-h-[44px] sm:min-h-[58px] px-1.5 sm:px-2 text-lg sm:text-2xl'
+                          : 'min-w-[44px] sm:min-w-[56px] min-h-[48px] sm:min-h-[64px] px-2.5 sm:px-3 text-xl sm:text-3xl'
                       } rounded-xl font-display font-bold transition-all cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 ${
                         isPopping
                           ? 'bg-emerald-500 border-2 border-emerald-200 text-slate-950 animate-letter-pop shadow-lg'
