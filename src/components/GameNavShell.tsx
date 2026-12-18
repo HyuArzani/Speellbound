@@ -66,11 +66,11 @@ export const GameNavShell: React.FC<GameNavShellProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('title')}
-            className="flex items-center gap-2 sm:gap-2.5 text-left group cursor-pointer whitespace-nowrap shrink-0 min-w-0"
+            className="flex items-center gap-2 sm:gap-2.5 text-left group cursor-pointer whitespace-nowrap shrink min-w-0"
             title="Return to Main Menu"
           >
             <ItemIllustration iconId="crest" className="w-8 h-8 sm:w-9 sm:h-9 shrink-0" />
-            <span className="font-display text-base sm:text-lg font-bold text-[#fdf7e7] group-hover:text-amber-300 transition-colors truncate">
+            <span className="font-display text-sm sm:text-lg font-bold text-[#fdf7e7] group-hover:text-amber-300 transition-colors truncate">
               Spellbound Dungeon
             </span>
           </button>

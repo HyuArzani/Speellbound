@@ -406,7 +406,7 @@ export const CONTINENTS: ContinentConfig[] = [
   ...EXTRA_CONTINENTS,
 ];
 
-export const HERO_TEMPLATES: HeroTemplate[] = [
+const RAW_HERO_TEMPLATES: HeroTemplate[] = [
   // Wing 1: Main Hearth Hall (Starters + Early Guild)
   {
     id: 'warrior',
@@ -839,7 +839,26 @@ export const HERO_TEMPLATES: HeroTemplate[] = [
   ...EXTRA_HERO_TEMPLATES,
 ];
 
-export const EQUIPMENT_CATALOG: EquipmentItem[] = [
+function scaleHeroTemplate(hero: HeroTemplate): HeroTemplate {
+  if (hero.recruitCost <= 240) return hero;
+  const tierFactor = Math.min(1, Math.log10(hero.recruitCost / 200) / Math.log10(72000 / 200));
+  const hpMult = 1.3 + tierFactor * 0.95; // 1.3x -> 2.25x HP
+  const atkMult = 1.45 + tierFactor * 1.2; // 1.45x -> 2.65x ATK
+  const costMult = 1.25 + tierFactor * 0.45; // 1.25x -> 1.70x Gold cost
+
+  return {
+    ...hero,
+    baseHp: Math.round((hero.baseHp * hpMult) / 5) * 5,
+    baseAttack: Math.round(hero.baseAttack * atkMult),
+    hpPerLevel: Math.round(hero.hpPerLevel * hpMult),
+    attackPerLevel: Math.round(hero.attackPerLevel * atkMult),
+    recruitCost: Math.round((hero.recruitCost * costMult) / 10) * 10,
+  };
+}
+
+export const HERO_TEMPLATES: HeroTemplate[] = RAW_HERO_TEMPLATES.map(scaleHeroTemplate);
+
+const RAW_EQUIPMENT_CATALOG: EquipmentItem[] = [
   // ================= WEAPONS (45) =================
   {
     id: 'wpn_oak_sword',
@@ -1966,6 +1985,32 @@ export const EQUIPMENT_CATALOG: EquipmentItem[] = [
     stats: { attackBonus: 175, maxHpBonus: 540, damageReduction: 32, goldBonusPct: 60 },
   },
 ];
+
+function scaleEquipmentItem(item: EquipmentItem): EquipmentItem {
+  if (item.price <= 150) return item;
+  const tierFactor = Math.min(1, Math.log10(item.price / 150) / Math.log10(78000 / 150));
+  const statMult = 1.35 + tierFactor * 1.6; // 1.35x -> 2.95x ATK/HP/DEF
+  const priceMult = 1.25 + tierFactor * 0.6; // 1.25x -> 1.85x Gold price
+
+  return {
+    ...item,
+    price: Math.round((item.price * priceMult) / 5) * 5,
+    stats: {
+      attackBonus: item.stats.attackBonus
+        ? Math.round(item.stats.attackBonus * statMult)
+        : undefined,
+      maxHpBonus: item.stats.maxHpBonus
+        ? Math.round((item.stats.maxHpBonus * statMult) / 5) * 5
+        : undefined,
+      damageReduction: item.stats.damageReduction
+        ? Math.round(item.stats.damageReduction * (1.25 + tierFactor * 1.5))
+        : undefined,
+      goldBonusPct: item.stats.goldBonusPct,
+    },
+  };
+}
+
+export const EQUIPMENT_CATALOG: EquipmentItem[] = RAW_EQUIPMENT_CATALOG.map(scaleEquipmentItem);
 
 interface ExtraRealmSpec {
   id: string;
@@ -4276,34 +4321,34 @@ function computeRealmStats(globalIndex: number) {
   // Preserve gentle starter numbers on Realm 1 & Realm 2, scale smoothly up through Realm 600
   if (globalIndex === 0) {
     return {
-      mob1Hp: 185, mob1Atk: 8, mob1Int: 4800,
-      mob2Hp: 235, mob2Atk: 10, mob2Int: 4400,
-      bossHp: 340, bossAtk: 12, bossInt: 4200,
-      goldReward: 75, xpReward: 45, recommendedLevel: 1,
+      mob1Hp: 145, mob1Atk: 6, mob1Int: 9000,
+      mob2Hp: 185, mob2Atk: 7, mob2Int: 8500,
+      bossHp: 260, bossAtk: 9, bossInt: 8000,
+      goldReward: 80, xpReward: 45, recommendedLevel: 1,
     };
   }
   if (globalIndex === 1) {
     return {
-      mob1Hp: 265, mob1Atk: 11, mob1Int: 4100,
-      mob2Hp: 310, mob2Atk: 13, mob2Int: 3700,
-      bossHp: 440, bossAtk: 15, bossInt: 3600,
-      goldReward: 105, xpReward: 70, recommendedLevel: 2,
+      mob1Hp: 205, mob1Atk: 8, mob1Int: 8500,
+      mob2Hp: 245, mob2Atk: 9, mob2Int: 8000,
+      bossHp: 340, bossAtk: 11, bossInt: 7500,
+      goldReward: 115, xpReward: 70, recommendedLevel: 2,
     };
   }
   if (globalIndex <= 107) {
     const t = globalIndex / 107; // 0..1 across first 108 realms
     const curve = Math.pow(t, 1.55);
-    const mob1Hp = Math.round(280 + curve * 17200);
+    const mob1Hp = Math.round(220 + curve * 5200);
     const mob2Hp = Math.round(mob1Hp * 1.12);
     const bossHp = Math.round(mob1Hp * 1.44);
-    const mob1Atk = Math.round(12 + curve * 195);
+    const mob1Atk = Math.round(9 + curve * 65);
     const mob2Atk = Math.round(mob1Atk * 1.07);
     const bossAtk = Math.round(mob1Atk * 1.18);
-    const mob1Int = Math.max(1750, Math.round(4150 - t * 2300));
-    const mob2Int = Math.max(1680, mob1Int - 140);
-    const bossInt = Math.max(1620, mob1Int - 220);
-    const goldReward = Math.round(115 + Math.pow(t, 1.45) * 9300);
-    const xpReward = Math.round(75 + Math.pow(t, 1.4) * 5400);
+    const mob1Int = Math.max(5800, Math.round(8200 - t * 2400));
+    const mob2Int = Math.max(5500, mob1Int - 300);
+    const bossInt = Math.max(5200, mob1Int - 600);
+    const goldReward = Math.round(125 + Math.pow(t, 1.45) * 9800);
+    const xpReward = Math.round(80 + Math.pow(t, 1.4) * 5600);
     return {
       mob1Hp, mob1Atk, mob1Int,
       mob2Hp, mob2Atk, mob2Int,
@@ -4317,17 +4362,17 @@ function computeRealmStats(globalIndex: number) {
     const totalMid = 239 - 107;
     const extT = (globalIndex - 107) / totalMid;
     const extCurve = Math.pow(extT, 1.32);
-    const mob1Hp = Math.round(17600 + extCurve * 52400);
+    const mob1Hp = Math.round(5550 + extCurve * 12450);
     const mob2Hp = Math.round(mob1Hp * 1.12);
     const bossHp = Math.round(mob1Hp * 1.45);
-    const mob1Atk = Math.round(208 + extCurve * 340);
+    const mob1Atk = Math.round(75 + extCurve * 85);
     const mob2Atk = Math.round(mob1Atk * 1.07);
     const bossAtk = Math.round(mob1Atk * 1.18);
-    const mob1Int = Math.max(1450, Math.round(1850 - extT * 400));
-    const mob2Int = Math.max(1400, mob1Int - 90);
-    const bossInt = Math.max(1350, mob1Int - 150);
-    const goldReward = Math.round(9500 + Math.pow(extT, 1.25) * 24500);
-    const xpReward = Math.round(5500 + Math.pow(extT, 1.22) * 14500);
+    const mob1Int = Math.max(4800, Math.round(5800 - extT * 1000));
+    const mob2Int = Math.max(4550, mob1Int - 250);
+    const bossInt = Math.max(4300, mob1Int - 500);
+    const goldReward = Math.round(10200 + Math.pow(extT, 1.25) * 28000);
+    const xpReward = Math.round(5800 + Math.pow(extT, 1.22) * 15500);
     return {
       mob1Hp, mob1Atk, mob1Int,
       mob2Hp, mob2Atk, mob2Int,
@@ -4336,21 +4381,21 @@ function computeRealmStats(globalIndex: number) {
     };
   }
 
-  // Realms 241..600 (Continents 21..50) scale cleanly alongside the 20 new Grandmaster heroes
+  // Realms 241..600 (Continents 21..50) balanced for empowered heroes & endgame relics
   const totalLate = Math.max(1, ALL_REALM_SPECS.length - 240);
   const lateT = (globalIndex - 239) / totalLate;
   const lateCurve = Math.pow(lateT, 1.25);
-  const mob1Hp = Math.round(70500 + lateCurve * 145000);
+  const mob1Hp = Math.round(18200 + lateCurve * 17800);
   const mob2Hp = Math.round(mob1Hp * 1.12);
   const bossHp = Math.round(mob1Hp * 1.46);
-  const mob1Atk = Math.round(555 + lateCurve * 440);
+  const mob1Atk = Math.round(162 + lateCurve * 128);
   const mob2Atk = Math.round(mob1Atk * 1.07);
   const bossAtk = Math.round(mob1Atk * 1.18);
-  const mob1Int = Math.max(1320, Math.round(1450 - lateT * 130));
-  const mob2Int = Math.max(1280, mob1Int - 60);
-  const bossInt = Math.max(1240, mob1Int - 110);
-  const goldReward = Math.round(34500 + Math.pow(lateT, 1.2) * 62000);
-  const xpReward = Math.round(20200 + Math.pow(lateT, 1.18) * 38000);
+  const mob1Int = Math.max(4100, Math.round(4800 - lateT * 700));
+  const mob2Int = Math.max(3900, mob1Int - 200);
+  const bossInt = Math.max(3700, mob1Int - 400);
+  const goldReward = Math.round(38500 + Math.pow(lateT, 1.2) * 86500);
+  const xpReward = Math.round(21500 + Math.pow(lateT, 1.18) * 42000);
   return {
     mob1Hp, mob1Atk, mob1Int,
     mob2Hp, mob2Atk, mob2Int,

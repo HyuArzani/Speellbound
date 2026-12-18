@@ -12,12 +12,15 @@ import { DUNGEONS, getDungeonConfig } from './game/data';
 import {
   applyDungeonDefeat,
   applyDungeonVictory,
+  assignHeroToPartySlot,
   buyEquipment,
   equipItem,
   recruitHero,
   togglePartyMember,
   unequipSlot,
+  unlockAllWithCheat,
 } from './game/engine';
+import { ENABLE_CHEAT_UNLOCK_ALL } from './game/flags';
 import { clearSaveState, hasSavedGame, loadSaveState, persistSaveState } from './game/storage';
 import { AppScreen, BattleState, ChallengeTier, EquipmentCategory, GameSaveState } from './game/types';
 
@@ -100,6 +103,13 @@ export default function App() {
     setScreen('map');
   }, []);
 
+  const handleCheatUnlockAll = useCallback(() => {
+    if (!ENABLE_CHEAT_UNLOCK_ALL) return;
+    soundEngine.playVictory();
+    setSave((prev) => unlockAllWithCheat(prev));
+    setSaveExists(true);
+  }, []);
+
   const handleEnterDungeon = useCallback((dungeonId: string) => {
     soundEngine.playClick();
     setActiveDungeonId(dungeonId);
@@ -129,6 +139,11 @@ export default function App() {
   const handleToggleParty = useCallback((heroId: string) => {
     soundEngine.playClick();
     setSave((prev) => togglePartyMember(prev, heroId));
+  }, []);
+
+  const handleAssignPartySlot = useCallback((slotIndex: number, heroId: string) => {
+    soundEngine.playClick();
+    setSave((prev) => assignHeroToPartySlot(prev, slotIndex, heroId));
   }, []);
 
   const handleEquipItem = useCallback((heroId: string, instanceId: string) => {
@@ -180,6 +195,8 @@ export default function App() {
         hasSave={saveExists}
         muted={save.settings.muted}
         playerName={save.settings.playerName}
+        cheatUnlockEnabled={ENABLE_CHEAT_UNLOCK_ALL}
+        onCheatUnlockAll={handleCheatUnlockAll}
         onStartAdventure={handleStartAdventure}
         onNewGame={handleNewGame}
         onToggleMute={handleToggleMute}
@@ -240,7 +257,7 @@ export default function App() {
       {screen === 'inventory' && (
         <InventoryScreen
           save={save}
-          onTogglePartyMember={handleToggleParty}
+          onAssignPartySlot={handleAssignPartySlot}
           onEquipItem={handleEquipItem}
           onUnequipSlot={handleUnequipSlot}
           onGoToShop={() => setScreen('shop')}

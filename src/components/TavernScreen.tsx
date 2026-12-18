@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, Lock, Sparkles, UserPlus, Users } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, Lock, Sparkles, UserPlus, Users } from 'lucide-react';
 import {
   HERO_TEMPLATES,
   TAVERN_HALL_IMAGE,
@@ -154,7 +154,8 @@ export const TavernScreen: React.FC<TavernScreenProps> = ({
   const [selectedHero, setSelectedHero] = useState<HeroTemplate | null>(null);
   const [justRecruitedName, setJustRecruitedName] = useState<string | null>(null);
 
-  const activeWing = TAVERN_WINGS.find((w) => w.id === activeWingId) ?? TAVERN_WINGS[0];
+  const activeWingIndex = TAVERN_WINGS.findIndex((w) => w.id === activeWingId);
+  const activeWing = TAVERN_WINGS[activeWingIndex >= 0 ? activeWingIndex : 0];
   const wingHeroes = activeWing.heroIds
     .map((id) => HERO_TEMPLATES.find((h) => h.id === id))
     .filter((h): h is HeroTemplate => Boolean(h));
@@ -187,36 +188,52 @@ export const TavernScreen: React.FC<TavernScreenProps> = ({
         </div>
       </div>
 
-      {/* Tavern Room / Wing Tabs */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div
-          className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl rpg-hud-plate"
-          role="tablist"
-          aria-label="Tavern Halls"
-        >
-          {TAVERN_WINGS.map((wing) => {
-            const recruitedInWing = wing.heroIds.filter((id) => save.heroes[id]?.unlocked).length;
-            const active = wing.id === activeWing.id;
-            return (
-              <button
-                key={wing.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setActiveWingId(wing.id)}
-                className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-colors duration-100 cursor-pointer whitespace-nowrap ${
-                  active
-                    ? 'rpg-btn-gold'
-                    : 'text-slate-300 hover:text-white hover:bg-[#23293a]'
-                }`}
-              >
-                {wing.label} ({recruitedInWing}/{wing.heroIds.length})
-              </button>
-            );
-          })}
+      {/* Tavern Hall Selector Dropdown */}
+      <div className="flex flex-col items-center justify-center gap-2 text-center">
+        <div className="flex items-center justify-center gap-2 w-full max-w-md">
+          <button
+            type="button"
+            disabled={activeWingIndex <= 0}
+            onClick={() =>
+              activeWingIndex > 0 && setActiveWingId(TAVERN_WINGS[activeWingIndex - 1].id)
+            }
+            aria-label="Previous tavern hall"
+            className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl bg-[#1c2231] border border-[#2f3850] text-slate-200 disabled:opacity-35 hover:bg-[#252d42] cursor-pointer shrink-0"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+
+          <select
+            aria-label="Tavern Halls"
+            value={activeWing.id}
+            onChange={(e) => setActiveWingId(e.target.value as TavernWingId)}
+            className="flex-1 min-w-0 min-h-[44px] px-3.5 py-2 rounded-xl rpg-hud-plate text-xs sm:text-sm font-bold text-amber-100 bg-[#181e2c] border border-[#4a3b26] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          >
+            {TAVERN_WINGS.map((wing, idx) => {
+              const recruitedInWing = wing.heroIds.filter((id) => save.heroes[id]?.unlocked).length;
+              return (
+                <option key={wing.id} value={wing.id} className="bg-[#141925] text-slate-100">
+                  {idx + 1}. {wing.label} ({recruitedInWing}/{wing.heroIds.length})
+                </option>
+              );
+            })}
+          </select>
+
+          <button
+            type="button"
+            disabled={activeWingIndex >= TAVERN_WINGS.length - 1}
+            onClick={() =>
+              activeWingIndex < TAVERN_WINGS.length - 1 &&
+              setActiveWingId(TAVERN_WINGS[activeWingIndex + 1].id)
+            }
+            aria-label="Next tavern hall"
+            className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl bg-[#1c2231] border border-[#2f3850] text-slate-200 disabled:opacity-35 hover:bg-[#252d42] cursor-pointer shrink-0"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
         </div>
 
-        <div className="text-xs text-slate-300">{activeWing.tagline}</div>
+        <div className="text-xs sm:text-sm text-slate-300">{activeWing.tagline}</div>
       </div>
 
       {justRecruitedName && (

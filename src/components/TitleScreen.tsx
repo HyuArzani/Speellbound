@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Volume2, VolumeX, RotateCcw, Play } from 'lucide-react';
+import { Volume2, VolumeX, RotateCcw, Play, Unlock, Check } from 'lucide-react';
 import { TITLE_BACKDROP_IMAGE } from '../game/data';
 import { ItemIllustration } from './art/ItemIllustration';
 
@@ -7,6 +7,8 @@ interface TitleScreenProps {
   hasSave: boolean;
   muted: boolean;
   playerName: string;
+  cheatUnlockEnabled?: boolean;
+  onCheatUnlockAll?: () => void;
   onStartAdventure: () => void;
   onNewGame: () => void;
   onToggleMute: () => void;
@@ -17,12 +19,15 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
   hasSave,
   muted,
   playerName,
+  cheatUnlockEnabled = false,
+  onCheatUnlockAll,
   onStartAdventure,
   onNewGame,
   onToggleMute,
   onUpdatePlayerName,
 }) => {
   const [confirmReset, setConfirmReset] = useState(false);
+  const [cheatActivated, setCheatActivated] = useState(false);
   const [editingName, setEditingName] = useState(false);
   const [nameDraft, setNameDraft] = useState(playerName);
 
@@ -160,7 +165,31 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
                 <span>New Game</span>
               </button>
             )}
+
+            {cheatUnlockEnabled && onCheatUnlockAll && (
+              <button
+                type="button"
+                onClick={() => {
+                  onCheatUnlockAll();
+                  setCheatActivated(true);
+                }}
+                className={`inline-flex items-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-base transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                  cheatActivated
+                    ? 'bg-emerald-950/85 border border-emerald-400/60 text-emerald-200'
+                    : 'rpg-btn-iron text-amber-200 border border-amber-400/40 hover:border-amber-300/70'
+                }`}
+              >
+                {cheatActivated ? <Check className="w-4 h-4" /> : <Unlock className="w-4 h-4" />}
+                <span>{cheatActivated ? 'All Unlocked' : 'Cheat: Unlock All'}</span>
+              </button>
+            )}
           </div>
+
+          {cheatActivated && cheatUnlockEnabled && (
+            <p className="mt-3 text-sm font-medium text-emerald-300">
+              All 50 continents, 600 realms, 50 heroes, 112 gear relics, and 999,999 Gold are unlocked! Press Continue Adventure to explore.
+            </p>
+          )}
 
           {confirmReset && (
             <div className="mt-4 p-4 rounded-xl rpg-hud-plate max-w-md">

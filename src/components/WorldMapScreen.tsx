@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import {
   Lock,
   CheckCircle2,
@@ -213,12 +213,6 @@ export const WorldMapScreen: React.FC<WorldMapScreenProps> = ({
 
   const [activeContinentId, setActiveContinentId] = useState<string>(defaultDungeon.continentId);
   const [selectedDungeonId, setSelectedDungeonId] = useState<string>(defaultDungeon.id);
-  const continentTabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
-
-  useEffect(() => {
-    const activeTab = continentTabRefs.current[activeContinentId];
-    activeTab?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-  }, [activeContinentId]);
 
   const activeContinent = getContinentConfig(activeContinentId) ?? CONTINENTS[0];
   const continentRealms = DUNGEONS.filter((d) => d.continentId === activeContinent.id);
@@ -411,143 +405,72 @@ export const WorldMapScreen: React.FC<WorldMapScreenProps> = ({
         </div>
       </section>
 
-      {/* 50-Continent Selector Strip */}
-      <div className="space-y-2">
-        <div
-          className="flex items-center gap-1.5 overflow-x-auto pb-1"
-          role="tablist"
-          aria-label="Continents"
-        >
-          {CONTINENTS.map((cont) => {
-            const realms = DUNGEONS.filter((d) => d.continentId === cont.id);
-            const clearedInCont = realms.filter((d) => save.completedDungeonIds.includes(d.id)).length;
-            const unlockedInCont = realms.some((d) => isDungeonUnlocked(d, save));
-            const isActive = cont.id === activeContinent.id;
-            const thumbSrc = CONTINENT_MAP_IMAGES[cont.id] ?? realms[0]?.backgroundImage;
-            const thumbSpec: ContinentMapVisualSpec | undefined =
-              CONTINENT_MAP_VISUAL_SPECS[cont.id] ??
-              (thumbSrc ? { src: thumbSrc, zoom: 1.04 } : undefined);
+      {/* Single Centered Continent Selector (< dropdown >) */}
+      <div className="flex flex-col items-center justify-center gap-2 text-center pt-1">
+        <div className="flex items-center justify-center gap-2 w-full max-w-xl">
+          <button
+            type="button"
+            disabled={continentIndex <= 0}
+            onClick={() => continentIndex > 0 && handleSelectContinent(CONTINENTS[continentIndex - 1].id)}
+            aria-label="Previous continent"
+            className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl bg-[#1c2231] border border-[#2f3850] text-slate-200 disabled:opacity-35 hover:bg-[#252d42] cursor-pointer shrink-0"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
 
-            return (
-              <button
-                key={cont.id}
-                ref={(el) => {
-                  continentTabRefs.current[cont.id] = el;
-                }}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => handleSelectContinent(cont.id)}
-                className={`px-2.5 py-2 rounded-xl border text-left transition-colors cursor-pointer shrink-0 flex items-center gap-2.5 ${
-                  isActive
-                    ? 'rpg-btn-gold shadow-md'
-                    : unlockedInCont
-                      ? 'rpg-btn-iron text-slate-100'
-                      : 'bg-[#121620] border-[#262d3d] text-slate-400 hover:text-slate-200'
-                }`}
-              >
-                {thumbSpec && (
-                  <div
-                    className="relative w-8 h-8 rounded-lg overflow-hidden border border-black/30 shrink-0"
-                    style={{
-                      background: `linear-gradient(180deg, ${cont.seaTopColor}, ${cont.seaBottomColor})`,
-                    }}
-                  >
-                    <div
-                      className="overflow-hidden"
-                      style={{ position: 'absolute', top: 0, bottom: 0, left: '-38.89%', width: '177.78%' }}
-                    >
-                      <ContinentMapArtwork
-                        spec={thumbSpec}
-                        filter={CONTINENT_MAP_ATMOSPHERE[cont.id]?.filter}
-                        alt=""
-                        grayscale={!unlockedInCont && !isActive}
-                        applyClip={false}
-                      />
-                    </div>
-                  </div>
-                )}
-                <div>
-                  <div className="text-[11px] font-bold flex items-center gap-1.5 whitespace-nowrap">
-                    <span>
-                      {cont.order}. {cont.name}
-                    </span>
-                    {!unlockedInCont && <Lock className="w-3 h-3 opacity-75" />}
-                  </div>
-                  <div
-                    className={`text-[10px] font-mono-num ${
-                      isActive ? 'text-slate-900 font-bold' : 'text-slate-400'
-                    }`}
-                  >
-                    {clearedInCont}/{realms.length} Realms · {cont.difficultyLabel}
-                  </div>
-                </div>
-              </button>
-            );
-          })}
+          <select
+            aria-label="Select Continent"
+            value={activeContinent.id}
+            onChange={(e) => handleSelectContinent(e.target.value)}
+            className="flex-1 min-w-0 min-h-[44px] px-3.5 py-2 rounded-xl rpg-hud-plate text-xs sm:text-sm font-bold text-amber-100 bg-[#181e2c] border border-[#4a3b26] cursor-pointer text-center sm:text-left truncate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          >
+            {CONTINENTS.map((cont) => {
+              const realms = DUNGEONS.filter((d) => d.continentId === cont.id);
+              const clearedInCont = realms.filter((d) => save.completedDungeonIds.includes(d.id)).length;
+              const unlockedInCont = realms.some((d) => isDungeonUnlocked(d, save));
+              return (
+                <option key={cont.id} value={cont.id} className="bg-[#141925] text-slate-100">
+                  {unlockedInCont ? '' : '🔒 '}
+                  {cont.order}. {cont.name} · {clearedInCont}/{realms.length} Realms · {cont.difficultyLabel}
+                </option>
+              );
+            })}
+          </select>
+
+          <button
+            type="button"
+            disabled={continentIndex >= CONTINENTS.length - 1}
+            onClick={() =>
+              continentIndex < CONTINENTS.length - 1 &&
+              handleSelectContinent(CONTINENTS[continentIndex + 1].id)
+            }
+            aria-label="Next continent"
+            className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl bg-[#1c2231] border border-[#2f3850] text-slate-200 disabled:opacity-35 hover:bg-[#252d42] cursor-pointer shrink-0"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
         </div>
 
-        {/* Continent Banner */}
-        <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="font-display text-lg font-bold text-amber-200">
-              Continent {activeContinent.order}: {activeContinent.name}
-            </span>
-            {CONTINENT_MAP_VISUAL_SPECS[activeContinent.id]?.storyChapter && (() => {
-              const chapter = CONTINENT_MAP_VISUAL_SPECS[activeContinent.id].storyChapter!;
-              const isLight = chapter.mode === 'light';
-              return (
-                <span
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md border text-[11px] font-semibold tracking-wide ${
-                    isLight
-                      ? 'bg-amber-950/75 border-amber-400/50 text-amber-200 shadow-[0_0_12px_rgba(251,191,36,0.18)]'
-                      : 'bg-indigo-950/85 border-indigo-400/50 text-indigo-200 shadow-[0_0_12px_rgba(129,140,248,0.22)]'
-                  }`}
-                >
-                  {isLight ? <Sun className="w-3.5 h-3.5 text-amber-300" /> : <Moon className="w-3.5 h-3.5 text-indigo-300" />}
-                  {chapter.label}
-                </span>
-              );
-            })()}
-            <span className="text-slate-400 text-sm hidden sm:inline">
-              — {activeContinent.description}
-            </span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <select
-              aria-label="Jump to Continent"
-              value={activeContinent.id}
-              onChange={(e) => handleSelectContinent(e.target.value)}
-              className="px-2.5 py-1.5 rounded-lg rpg-btn-iron text-xs font-semibold text-amber-100 bg-[#181e2c] border border-[#3a4563] cursor-pointer max-w-[210px]"
-            >
-              {CONTINENTS.map((cont) => (
-                <option key={cont.id} value={cont.id} className="bg-[#141925] text-slate-100">
-                  {cont.order}. {cont.name} ({cont.difficultyLabel})
-                </option>
-              ))}
-            </select>
-            <button
-              type="button"
-              disabled={continentIndex <= 0}
-              onClick={() => continentIndex > 0 && handleSelectContinent(CONTINENTS[continentIndex - 1].id)}
-              aria-label="Previous continent"
-              className="p-1.5 rounded-lg bg-[#1c2231] border border-[#2f3850] text-slate-200 disabled:opacity-35 cursor-pointer"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              disabled={continentIndex >= CONTINENTS.length - 1}
-              onClick={() =>
-                continentIndex < CONTINENTS.length - 1 &&
-                handleSelectContinent(CONTINENTS[continentIndex + 1].id)
-              }
-              aria-label="Next continent"
-              className="p-1.5 rounded-lg bg-[#1c2231] border border-[#2f3850] text-slate-200 disabled:opacity-35 cursor-pointer"
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          </div>
+        <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-2 text-xs sm:text-sm">
+          {CONTINENT_MAP_VISUAL_SPECS[activeContinent.id]?.storyChapter && (() => {
+            const chapter = CONTINENT_MAP_VISUAL_SPECS[activeContinent.id].storyChapter!;
+            const isLight = chapter.mode === 'light';
+            return (
+              <span
+                className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md border text-[11px] font-semibold tracking-wide ${
+                  isLight
+                    ? 'bg-amber-950/75 border-amber-400/50 text-amber-200 shadow-[0_0_12px_rgba(251,191,36,0.18)]'
+                    : 'bg-indigo-950/85 border-indigo-400/50 text-indigo-200 shadow-[0_0_12px_rgba(129,140,248,0.22)]'
+                }`}
+              >
+                {isLight ? <Sun className="w-3.5 h-3.5 text-amber-300" /> : <Moon className="w-3.5 h-3.5 text-indigo-300" />}
+                {chapter.label}
+              </span>
+            );
+          })()}
+          <span className="text-slate-300 max-w-2xl">
+            {activeContinent.description}
+          </span>
         </div>
       </div>
 

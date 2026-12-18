@@ -10,6 +10,7 @@ import {
 import {
   advanceBattleTimer,
   applyDungeonVictory,
+  assignHeroToPartySlot,
   buyEquipment,
   computeHeroStats,
   createInitialSaveState,
@@ -18,6 +19,7 @@ import {
   isDungeonUnlocked,
   recruitHero,
   resolveSpellingAnswer,
+  unlockAllWithCheat,
 } from './engine';
 import { WORD_BANK } from './words';
 
@@ -165,3 +167,63 @@ test('expanded 50 continents, 600 realms, 50 heroes, and 112 gear items are cons
   assert.ok(nightmareReward.goldEarned > normalReward.goldEarned);
   assert.ok(nightmareReward.xpEarned > normalReward.xpEarned);
 });
+
+test('unlockAllWithCheat unlocks every hero, realm, equipment item, and abundant gold', () => {
+  const fresh = createInitialSaveState();
+  const unlocked = unlockAllWithCheat(fresh);
+
+  assert.ok(unlocked.gold >= 999999);
+  assert.equal(
+    HERO_TEMPLATES.every((h) => unlocked.heroes[h.id]?.unlocked === true),
+    true
+  );
+  assert.equal(
+    DUNGEONS.every((d) => isDungeonUnlocked(d, unlocked)),
+    true
+  );
+  assert.equal(unlocked.completedDungeonIds.length, 600);
+  assert.equal(unlocked.inventory.length, EQUIPMENT_CATALOG.length);
+});
+
+test('assignHeroToPartySlot replaces a target slot and swaps already-active heroes cleanly', () => {
+  let save = createInitialSaveState();
+  save.gold = 500;
+  const recruited = recruitHero(save, 'cleric');
+  assert.equal(recruited.success, true);
+  save = recruited.save;
+
+  // Replace Slot 1 (index 0: warrior) with unlocked cleric
+  const replaced = assignHeroToPartySlot(save, 0, 'cleric');
+  assert.deepEqual(replaced.activePartyIds, ['cleric', 'archer', 'mage']);
+
+  // Selecting a hero already in Slot 3 (index 2: mage) for Slot 1 swaps them without duplicates
+  const swapped = assignHeroToPartySlot(replaced, 0, 'mage');
+  assert.deepEqual(swapped.activePartyIds, ['mage', 'archer', 'cleric']);
+});
+
+test('endgame Realm 600 Normal is smoothly winnable with top heroes and top equipment', () => {
+  let save = unlockAllWithCheat(createInitialSaveState());
+  save = assignHeroToPartySlot(save, 0, 'lexicon_emperor');
+  save = assignHeroToPartySlot(save, 1, 'aurora_archer');
+  save = assignHeroToPartySlot(save, 2, 'desert_nomad');
+
+  save = equipItem(save, 'lexicon_emperor', 'cheat_wpn_zenith_spear').save;
+  save = equipItem(save, 'lexicon_emperor', 'cheat_arm_astral_omega_aegis').save;
+  save = equipItem(save, 'lexicon_emperor', 'cheat_acc_lexicon_emblem').save;
+  save = equipItem(save, 'aurora_archer', 'cheat_wpn_zenith_codex').save;
+  save = equipItem(save, 'desert_nomad', 'cheat_wpn_voidstar_scythe').save;
+
+  const finalRealm = DUNGEONS[DUNGEONS.length - 1];
+  let battle = initBattleState(finalRealm, save, 2, undefined, 'normal');
+  const totalPartyAttack = battle.heroes.reduce((sum, h) => sum + h.attack, 0);
+  const hitsToBeatBoss = Math.ceil(battle.monster.maxHp / totalPartyAttack);
+
+  assert.ok(
+    hitsToBeatBoss <= 8,
+    `Expected top party to beat Realm 600 Normal boss in <= 8 answers, took ${hitsToBeatBoss} (${battle.monster.maxHp} HP / ${totalPartyAttack} ATK)`
+  );
+  assert.ok(battle.heroes[0].maxHp >= 10000);
+});
+
+
+

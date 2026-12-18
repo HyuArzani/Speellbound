@@ -320,6 +320,43 @@ export function togglePartyMember(save: GameSaveState, heroId: string): GameSave
   };
 }
 
+export function assignHeroToPartySlot(
+  save: GameSaveState,
+  slotIndex: number,
+  heroId: string
+): GameSaveState {
+  const hero = save.heroes[heroId];
+  if (!hero || !hero.unlocked) return save;
+  if (slotIndex < 0 || slotIndex >= MAX_ACTIVE_PARTY) return save;
+
+  const nextParty = [...save.activePartyIds];
+  const existingIndex = nextParty.indexOf(heroId);
+
+  if (existingIndex === slotIndex) {
+    return save;
+  }
+
+  if (slotIndex < nextParty.length) {
+    if (existingIndex !== -1) {
+      const displacedHeroId = nextParty[slotIndex];
+      nextParty[slotIndex] = heroId;
+      nextParty[existingIndex] = displacedHeroId;
+    } else {
+      nextParty[slotIndex] = heroId;
+    }
+  } else {
+    if (existingIndex !== -1) {
+      nextParty.splice(existingIndex, 1);
+    }
+    nextParty.push(heroId);
+  }
+
+  return {
+    ...save,
+    activePartyIds: nextParty,
+  };
+}
+
 export function buildBattleHeroes(save: GameSaveState): BattleHero[] {
   const ids = save.activePartyIds.filter((id) => save.heroes[id]?.unlocked);
   const partyIds = ids.length > 0 ? ids : ['warrior'];
@@ -354,7 +391,7 @@ export function buildBattleMonster(
   const maxHp = Math.round(tpl.baseHp * enc.hpMultiplier * tier.hpMultiplier);
   const attackDamage = Math.round(tpl.baseAttack * enc.attackMultiplier * tier.attackMultiplier);
   const attackIntervalMs = Math.max(
-    1200,
+    2200,
     Math.round(tpl.attackIntervalMs * enc.intervalMultiplier * tier.intervalMultiplier)
   );
 
@@ -758,3 +795,39 @@ export function applyDungeonDefeat(
     learningRecords: recordWordOutcomes(save.learningRecords, battle.history, now),
   };
 }
+
+export function unlockAllWithCheat(save: GameSaveState): GameSaveState {
+  const unlockedHeroes: Record<string, HeroSaveState> = { ...save.heroes };
+  for (const tpl of HERO_TEMPLATES) {
+    const existing = unlockedHeroes[tpl.id];
+    unlockedHeroes[tpl.id] = existing
+      ? { ...existing, unlocked: true }
+      : {
+          id: tpl.id,
+          unlocked: true,
+          level: 1,
+          xp: 0,
+          equipment: { weapon: null, armor: null, accessory: null },
+        };
+  }
+
+  const ownedItemIds = new Set(save.inventory.map((owned) => owned.itemId));
+  const nextInventory = [...save.inventory];
+  for (const item of EQUIPMENT_CATALOG) {
+    if (!ownedItemIds.has(item.id)) {
+      nextInventory.push({
+        instanceId: `cheat_${item.id}`,
+        itemId: item.id,
+      });
+    }
+  }
+
+  return {
+    ...save,
+    gold: Math.max(save.gold, 9999999),
+    heroes: unlockedHeroes,
+    inventory: nextInventory,
+    completedDungeonIds: DUNGEONS.map((d) => d.id),
+  };
+}
+
